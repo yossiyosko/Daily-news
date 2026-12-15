@@ -301,7 +301,7 @@ function sky(ms){
 }
 
 /* ---------- building the screens ---------- */
-const split=s=>esc(s).split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+const split=s=>{const out=[];for(const w of String(s).split(/\s+/).filter(Boolean)){const lat=/^[A-Za-z0-9][\w.'’\-]*[:,.!?]?$/.test(w);const p=out[out.length-1];if(lat&&p&&p.lat&&!/[:,.!?]$/.test(p.t))p.t+=" "+w;else out.push({t:w,lat})}return out.map((o,i)=>{let c=esc(o.t);if(o.lat){const m=o.t.match(/^(.*?)([:,.!?]?)$/);c=`<bdi>${esc(m[1])}</bdi>${esc(m[2])}`}return `<span class="w" style="--i:${i}">${c}</span>`}).join(" ")};
 const cap=i=>`${i.by?"צילום: "+esc(i.by)+" · ":""}מתוך ${okUrl(i.link)?`<a href="${esc(i.link)}" target="_blank" rel="noopener noreferrer">${esc(i.from)}</a>`:esc(i.from)}`;
 function fig(x){
  const im=(x.img||[]).filter(i=>okUrl(i.u));

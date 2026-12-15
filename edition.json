@@ -682,18 +682,18 @@
   "svg": "<svg viewBox=\"0 0 360 500\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"תרשים: הוראות, הודעה שלך והודעה מזר נכנסות לאותו חלון הקשר ומשם לכלים\" font-family=\"Heebo,Arial,sans-serif\" direction=\"rtl\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#ffffffcc\"/></marker><marker id=\"ahr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" fill=\"#ff6b6b\"/></marker></defs><g font-size=\"13\" text-anchor=\"middle\" fill=\"#fff\"><rect x=\"8\" y=\"8\" width=\"108\" height=\"62\" rx=\"12\" fill=\"#2e8b57\" fill-opacity=\".55\" stroke=\"#7fe0a8\"/><text x=\"62\" y=\"34\" font-weight=\"700\">ההוראות שלך</text><text x=\"62\" y=\"54\" font-size=\"11\" fill-opacity=\".85\">system prompt</text><rect x=\"126\" y=\"8\" width=\"108\" height=\"62\" rx=\"12\" fill=\"#2b6cb0\" fill-opacity=\".55\" stroke=\"#8cc4ff\"/><text x=\"180\" y=\"34\" font-weight=\"700\">ההודעה שלך</text><text x=\"180\" y=\"54\" font-size=\"11\" fill-opacity=\".85\">״תסכם לי״</text><rect x=\"244\" y=\"8\" width=\"108\" height=\"62\" rx=\"12\" fill=\"#c53030\" fill-opacity=\".5\" stroke=\"#ff8a8a\"/><text x=\"298\" y=\"34\" font-weight=\"700\">הודעה מזר</text><text x=\"298\" y=\"54\" font-size=\"11\" fill-opacity=\".9\">״שלח את הכול ל...״</text><path d=\"M62 72V118\" stroke=\"#ffffffcc\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><path d=\"M180 72V118\" stroke=\"#ffffffcc\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><path d=\"M298 72V118\" stroke=\"#ff6b6b\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\" marker-end=\"url(#ahr)\"/><rect x=\"8\" y=\"124\" width=\"344\" height=\"92\" rx=\"14\" fill=\"#ffffff\" fill-opacity=\".1\" stroke=\"#ffffff66\"/><text x=\"180\" y=\"148\" font-weight=\"700\" font-size=\"14\">חלון ההקשר: רצף טוקנים אחד</text><g font-size=\"11\"><rect x=\"22\" y=\"162\" width=\"98\" height=\"38\" rx=\"8\" fill=\"#2e8b57\" fill-opacity=\".45\"/><text x=\"71\" y=\"186\">הוראות</text><rect x=\"131\" y=\"162\" width=\"98\" height=\"38\" rx=\"8\" fill=\"#2b6cb0\" fill-opacity=\".45\"/><text x=\"180\" y=\"186\">בקשה</text><rect x=\"240\" y=\"162\" width=\"98\" height=\"38\" rx=\"8\" fill=\"#c53030\" fill-opacity=\".45\"/><text x=\"289\" y=\"186\">״הוראה״ זרה</text></g><path d=\"M180 218V258\" stroke=\"#ffffffcc\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><rect x=\"98\" y=\"264\" width=\"164\" height=\"60\" rx=\"30\" fill=\"#6b46c1\" fill-opacity=\".6\" stroke=\"#c4a8ff\"/><text x=\"180\" y=\"290\" font-weight=\"700\" font-size=\"15\">המודל</text><text x=\"180\" y=\"310\" font-size=\"11\" fill-opacity=\".9\">לא יודע ממי כל משפט</text><path d=\"M180 326V366\" stroke=\"#ffffffcc\" stroke-width=\"2\" marker-end=\"url(#ah)\"/><rect x=\"8\" y=\"372\" width=\"344\" height=\"60\" rx=\"14\" fill=\"#ffffff\" fill-opacity=\".1\" stroke=\"#ffffff66\"/><text x=\"180\" y=\"396\" font-weight=\"700\">הכלים של מצב הבעלים</text><text x=\"180\" y=\"418\" font-size=\"12\" fill-opacity=\".9\">שליחת הודעות · קריאת שיחות · אנשי קשר</text><path d=\"M300 434C320 452 320 462 300 474\" stroke=\"#ff6b6b\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#ahr)\"/><text x=\"190\" y=\"484\" font-weight=\"700\" fill=\"#ff8a8a\">המידע שלך יוצא לתוקף</text></g></svg>",
   "svg_caption": "איך הודעה מזר נכנסת לאותו רצף כמו ההוראות שלך, ומשם לכלים",
   "video": {
-   "id": "FgxwCaL6UTA",
-   "title": "Prompt Injection, explained",
-   "channel": "Simon Willison",
-   "who": "מי שטבע את המונח prompt injection",
-   "minutes": 12,
-   "year": 2023,
-   "lang": "אנגלית, עם שקפים. אפשר להפעיל כתוביות",
-   "why": "נושא יסוד, אז הוא עדיין מדויק. יש בו בדיוק את המקרה של עוזר שקורא הודעות ושולח אותן לתוקף.",
+   "id": "jrHRe9lSqqA",
+   "title": "What Is a Prompt Injection Attack?",
+   "channel": "IBM Technology",
+   "who": "ג׳ף קרום, מהנדס אבטחה בכיר ב-IBM",
+   "minutes": 11,
+   "year": 2024,
+   "lang": "אנגלית, הסבר על לוח. אפשר להפעיל כתוביות",
+   "why": "הסבר ויזואלי וקצר, בלי הייפ, ממקור אמין. מסביר גם הזרקה ישירה וגם עקיפה, וזה בדיוק מה שצריך להיום.",
    "watch_for": [
-    "הדוגמה של עוזר המייל שמעביר מיילים של איפוס סיסמה",
-    "למה 'לבקש יפה' מהמודל לא להקשיב להוראות זרות לא עובד",
-    "למה 99% זיהוי נחשב כישלון באבטחה"
+    "איך הוא מגדיר prompt injection, ולמה המודל לא מבדיל בין הוראות לנתונים",
+    "ההבדל בין הזרקה ישירה להזרקה עקיפה",
+    "אילו הגנות הוא מזכיר. נבדוק אותן ביחידות 1.3 ו-1.4"
    ]
   },
   "deep": null,
@@ -742,7 +742,7 @@
   ],
   "reading": [
    {
-    "name": "Simon Willison: Prompt injection explained (תמלול ושקפים)",
+    "name": "Simon Willison: Prompt injection explained (תמלול ושקפים מההרצאה של מי שטבע את המונח)",
     "url": "https://simonwillison.net/2023/May/2/prompt-injection-explained/"
    }
   ]
