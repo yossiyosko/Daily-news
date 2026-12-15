@@ -363,8 +363,8 @@ function cleanSvg(t){try{const d=new DOMParser().parseFromString(String(t||""),"
  [...r.attributes].forEach(a=>{if(/^on/i.test(a.name))r.removeAttribute(a.name)});return new XMLSerializer().serializeToString(r)}catch(e){return""}}
 function ytBox(v){if(!v||!YTID.test(v.id||""))return"";
  const poster=v.poster===false?"":`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`;
- return `<div class="yt" data-yt="${v.id}">${poster}<span class="cap">${esc(v.title)}</span><button class="pl" type="button" aria-label="נגן את הסרטון: ${esc(v.title)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
- <p class="vmeta"><b>${esc(v.title)}</b> · ${esc(v.channel)}${v.who?" ("+esc(v.who)+")":""} · ${+v.minutes||"?"} דק׳${v.year?" · "+esc(v.year):""}${v.lang?" · "+esc(v.lang):""} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">לצפייה ביוטיוב</a></p>`}
+ return `<div class="yt" data-yt="${v.id}">${poster}<span class="cap"><bdi>${esc(v.title)}</bdi></span><button class="pl" type="button" aria-label="נגן את הסרטון: ${esc(v.title)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+ <p class="vmeta"><b><bdi>${esc(v.title)}</bdi></b> · <bdi>${esc(v.channel)}</bdi>${v.who?" ("+esc(v.who)+")":""} · ${+v.minutes||"?"} דק׳${v.year?" · "+esc(v.year):""}${v.lang?" · "+esc(v.lang):""} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">לצפייה ביוטיוב</a></p>`}
 function learnHTML(L){
  const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]};
  const segs=tp.units.map(u=>`<b data-u="${esc(u)}"${u===L.unit?' class="c"':""}></b>`).join("");
