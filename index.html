@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>החדשות שלי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#ededed);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e0dc,#2c2c2c);--panel:light-dark(#f4f2ee,#1c1c1c);--acc:light-dark(#c8102e,#ff5a6e);--ok:light-dark(#1d7a3a,#5fd38a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{border-bottom:3px solid var(--ink);padding:18px 0 12px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+.mast{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+h1{font:900 clamp(38px,7vw,58px)/1.05 "Frank Ruhl Libre",serif;margin:0}
+.ed{color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1180px;margin:0 auto}
+.chips button{flex:none;font:500 15px Heebo,sans-serif;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+figure{margin:0;background:var(--panel);position:relative;overflow:hidden}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+figure .ph{display:grid;place-items:center;width:100%;height:100%;font:900 34px "Frank Ruhl Libre",serif;color:var(--mute)}
+figcaption{font-size:12px;color:var(--mute);padding:4px 2px 0;background:var(--bg)}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:26px 0 22px;border-bottom:1px solid var(--line)}
+.lead figure .box{aspect-ratio:16/10}
+.lead h2{font:900 clamp(28px,4.4vw,44px)/1.1 "Frank Ruhl Libre",serif;margin:6px 0 12px}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+.tag{font-size:13px;font-weight:700;color:var(--acc)}
+section.topic{padding:22px 0 6px;border-bottom:1px solid var(--line)}
+section.topic>h3{font:900 26px "Frank Ruhl Libre",serif;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 28px;padding-bottom:16px}
+article.card figure .box{aspect-ratio:16/9}
+article h4{font:700 22px/1.2 "Frank Ruhl Libre",serif;margin:10px 0 8px}
+.p{margin:0 0 8px}
+.d{margin:0 0 8px;padding:8px 12px;background:var(--panel);border-inline-start:3px solid var(--acc);font-size:15px}
+.d b{display:block;font-size:13px;color:var(--acc)}
+.src{font-size:13.5px;color:var(--mute);margin:0 0 8px}
+.src a{color:var(--ink)}
+.vote{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vote button{font:500 14px Heebo,sans-serif;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vote button[aria-pressed=true][data-v=like]{background:var(--ok);border-color:var(--ok);color:#fff}
+.vote button[aria-pressed=true][data-v=dislike]{background:var(--mute);border-color:var(--mute);color:var(--bg)}
+.vote small{color:var(--mute)}
+.learn{padding:24px 0 40px}
+.learn h3{font:900 24px "Frank Ruhl Libre",serif;margin:0 0 10px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+footer{color:var(--mute);font-size:13px;padding:0 0 40px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap mast"><h1>החדשות שלי</h1><div class="ed" id="ed">טוען…</div></div></header>
+<nav><div class="chips" id="chips"></div></nav>
+<main class="wrap">
+<div id="lead"></div>
+<div id="topics"></div>
+<section class="learn"><h3>מה אהבת עד עכשיו</h3><div id="rows"></div><p class="ed" id="lstat"></p></section>
+<footer>עמוד אישי בלי פרסומות, נכתב מחדש כל בוקר. הסיכומים בעברית ובמילים שלי; התמונות שייכות למקורות ומקושרות אליהם.</footer>
+</main>
+<script>
+const SB_URL="https://xrrvtqthsgpsciulbsxj.supabase.co/rest/v1/news_votes";
+const SB_KEY="sb_publishable_WKG8zxGLcqNYT8oKaSjt2A_YeJy-vEN";
+const TOPICS=[["politics","פוליטיקה"],["ai","בינה מלאכותית"],["tech","טכנולוגיה"],["stories","סיפורים"],["people","אנשים מוכרים"],["different","משהו אחר"]];
+const TN=Object.fromEntries(TOPICS);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'#';
+let ED=null,S=[],byId={};const votes=new Map();
+function fig(x){const im=(x.img||[]).filter(i=>/^https:\/\//.test(i.u));
+ if(!im.length)return `<figure><div class="box"><div class="ph">${esc(TN[x.t]||'')}</div></div></figure>`;
+ const i=im[0];
+ return `<figure data-i="0" data-id="${esc(x.id)}"><div class="box"><img src="${esc(i.u)}" alt="${esc(i.alt||x.h)}" loading="lazy" referrerpolicy="no-referrer" decoding="async"></div><figcaption>${cap(i)}</figcaption></figure>`}
+function cap(i){return `${i.by?'צילום: '+esc(i.by)+' · ':''}מתוך <a href="${esc(safeUrl(i.link))}" target="_blank" rel="noopener noreferrer">${esc(i.from||'המקור')}</a>`}
+function body(x){return `<span class="tag">${esc(TN[x.t]||'')}</span>
+ <h4>${esc(x.h)}</h4><p class="p">${esc(x.p)}</p>
+ ${x.d?`<p class="d"><b>איך המקורות שונים</b>${esc(x.d)}</p>`:''}
+ <p class="src">מקורות: ${(x.s||[]).map(([n,u])=>`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(' · ')}</p>
+ <div class="vote"><button data-v="like" aria-pressed="false">👍 אהבתי</button><button data-v="dislike" aria-pressed="false">👎 פחות</button><small></small></div>`}
+const card=x=>`<article class="card" data-id="${esc(x.id)}">${fig(x)}${body(x)}</article>`;
+function render(){
+ document.getElementById('ed').textContent=ED.header||ED.edition;
+ const L=S[0];document.getElementById('lead').innerHTML=`<article class="lead" data-id="${esc(L.id)}">${fig(L)}<div>${body(L).replace('<h4>','<h2>').replace('</h4>','</h2>')}</div></article>`;
+ document.getElementById('topics').innerHTML=TOPICS.map(([k,n])=>{const xs=S.filter((x,i)=>i&&x.t===k);return xs.length?`<section class="topic" data-t="${k}"><h3>${esc(n)}</h3><div class="grid">${xs.map(card).join('')}</div></section>`:''}).join('');
+ document.querySelectorAll('figure[data-id] img').forEach(img=>img.addEventListener('error',()=>nextImg(img)));
+ const chips=document.getElementById('chips');
+ chips.innerHTML=[["all","הכל"],...TOPICS].map(([k,n],i)=>`<button data-k="${k}" aria-pressed="${i?'false':'true'}">${esc(n)}</button>`).join('');
+ chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c===b));const k=b.dataset.k;
+  document.getElementById('lead').hidden=!(k==='all'||S[0].t===k);
+  document.querySelectorAll('section.topic').forEach(s=>s.hidden=!(k==='all'||s.dataset.t===k));};
+ paint();
+}
+function nextImg(img){const f=img.closest('figure');const x=byId[f.dataset.id];const im=(x.img||[]).filter(i=>/^https:\/\//.test(i.u));let n=+f.dataset.i+1;
+ if(n<im.length){f.dataset.i=n;img.src=im[n].u;f.querySelector('figcaption').innerHTML=cap(im[n]);}
+ else{f.querySelector('.box').innerHTML=`<div class="ph">${esc(TN[x.t]||'')}</div>`;f.querySelector('figcaption').remove();}}
+function paint(){
+ document.querySelectorAll('article[data-id]').forEach(a=>{const v=votes.get(ED.edition+'-'+a.dataset.id);a.querySelectorAll('.vote button').forEach(b=>b.setAttribute('aria-pressed',!!v&&v.vote===b.dataset.v))});
+ const tally={};for(const v of votes.values()){if(v.vote==='none')continue;const t=tally[v.topic]||(tally[v.topic]={l:0,d:0});v.vote==='like'?t.l++:t.d++}
+ const max=Math.max(1,...Object.values(tally).map(t=>t.l+t.d));
+ document.getElementById('rows').innerHTML=TOPICS.map(([k,n])=>{const t=tally[k]||{l:0,d:0};return `<div class="row"><span>${esc(n)}</span><div class="bar"><i style="width:${(t.l/max*100).toFixed(1)}%"></i></div><b>${t.l} אהבתי · ${t.d} פחות</b></div>`}).join('');
+ const c=[...votes.values()].filter(v=>v.vote!=='none').length;
+ document.getElementById('lstat').textContent=c?`${c} סימונים עד עכשיו. מחר אביא יותר ממה שאהבת, ועדיין קצת דברים חדשים.`:'עוד לא סימנת כלום. כל סימון עוזר לי לבחור את הידיעות של מחר.';
+}
+const H={apikey:SB_KEY,'Content-Type':'application/json'};
+async function loadVotes(){try{const r=await fetch(SB_URL+'?select=id,edition,story,topic,vote&order=at.desc&limit=2000',{headers:H});if(!r.ok)throw 0;
+ (await r.json()).forEach(v=>votes.set(v.id,v));paint();}catch(e){document.getElementById('lstat').textContent='לא הצלחתי לטעון את הסימונים כרגע.'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('.vote button');if(!b)return;const a=b.closest('article');const x=byId[a.dataset.id];const key=ED.edition+'-'+x.id;
+ const cur=votes.get(key);const v=(cur&&cur.vote===b.dataset.v)?'none':b.dataset.v;
+ const rec={id:key,edition:ED.edition,story:x.id,topic:x.t,headline:x.h.slice(0,300),vote:v,at:new Date().toISOString()};
+ votes.set(key,rec);paint();const st=a.querySelector('.vote small');st.textContent='שומר…';
+ try{const r=await fetch(SB_URL+'?on_conflict=id',{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rec)});if(!r.ok)throw 0;st.textContent='נשמר';setTimeout(()=>st.textContent='',1500)}
+ catch(err){if(cur)votes.set(key,cur);else votes.delete(key);paint();st.textContent='השמירה נכשלה, אפשר לנסות שוב'}});
+fetch('edition.json?v='+Date.now()).then(r=>r.json()).then(d=>{ED=d;S=d.stories||[];byId=Object.fromEntries(S.map(x=>[x.id,x]));render();loadVotes();})
+ .catch(()=>{document.getElementById('ed').textContent='לא הצלחתי לטעון את המהדורה.'});
+</script>
+</body>
+</html>
