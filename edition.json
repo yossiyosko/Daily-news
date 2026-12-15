@@ -194,13 +194,6 @@
    ],
    "img": [
     {
-     "u": "https://www.juedische-allgemeine.de/wp-content/uploads/2026/12/MT8_4189-1440x720-1440x720-c-default.jpg",
-     "by": "",
-     "from": "Jüdische Allgemeine",
-     "link": "https://www.juedische-allgemeine.de/israel/kommt-wieder-licht-in-die-beziehungen-zwischen-israel-und-der-eu/",
-     "alt": ""
-    },
-    {
      "u": "https://cdn.i24news.tv/uploads/45/c4/c3/12/21/5b/4b/a9/2f/21/34/ae/d8/00/b9/03/45c4c312215b4ba92f2134aed800b903.png",
      "by": "",
      "from": "i24NEWS",
@@ -329,15 +322,7 @@
      "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
     ]
    ],
-   "img": [
-    {
-     "u": "https://images.macrumors.com/t/6IhAN8cFSbUneI8wFqZDD6CVN8w=/1780x/article-new/2026/12/apple-intelligence-china.jpg",
-     "by": "",
-     "from": "MacRumors",
-     "link": "https://www.macrumors.com/2026/12/14/apple-intelligence-china-ios-27-3-2/",
-     "alt": "Apple Intelligence בסין"
-    }
-   ]
+   "img": []
   },
   {
    "id": "t2",
@@ -355,15 +340,7 @@
      "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
     ]
    ],
-   "img": [
-    {
-     "u": "https://i0.wp.com/technode.com/wp-content/uploads/2026/12/kling-45-preview-interface-scaled.png?fit=2560%2C1355&ssl=1",
-     "by": "",
-     "from": "TechNode",
-     "link": "https://technode.com/2026/12/15/kling-launches-4-5-preview-with-45-second-videos-and-lower-cost-draft-mode/",
-     "alt": "ממשק Kling"
-    }
-   ]
+   "img": []
   },
   {
    "id": "s1",
