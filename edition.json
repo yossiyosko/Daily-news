@@ -1,6 +1,96 @@
 {
  "edition": "2026-12-16",
  "header": "מהדורת יום רביעי, 16 בדצמבר 2026 · נכון לליל שלישי",
+ "theme": {
+  "title": "חורף בהרים",
+  "hebdate": "ו׳ בטבת תשפ״ז",
+  "extra": "שבוע פרשת ויגש",
+  "tagline": "יום קריר ומעונן חלקית, ובערב ממטרים. הנה מה שקרה בעולם.",
+  "palette": [
+   "#10162f",
+   "#2b4c7e",
+   "#3a8f93",
+   "#f2b05e"
+  ],
+  "ink": "#ffffff",
+  "accent": "#f2b05e",
+  "glass": "rgba(10,16,38,.58)",
+  "display": "Secular One",
+  "motif": [
+   "clouds",
+   "rain"
+  ]
+ },
+ "weather": {
+  "place": "בית מאיר",
+  "lat": 31.796,
+  "lon": 35.039,
+  "hi": 12,
+  "lo": 4,
+  "icon": "rain",
+  "short": "ממטרים בערב",
+  "summary": "מעונן חלקית ויבש רוב היום. ממטרים בין 20:00 ל-22:00.",
+  "src": "yr.no (אזור ירושלים)",
+  "src_url": "https://www.yr.no/en/forecast/hourly-table/2-281184?i=1",
+  "asof": "נכון לליל שלישי",
+  "hours": [
+   [
+    7,
+    5,
+    "part"
+   ],
+   [
+    9,
+    10,
+    "part"
+   ],
+   [
+    11,
+    11,
+    "part"
+   ],
+   [
+    13,
+    11,
+    "part"
+   ],
+   [
+    15,
+    10,
+    "part"
+   ],
+   [
+    17,
+    8,
+    "part"
+   ],
+   [
+    19,
+    7,
+    "moon"
+   ],
+   [
+    20,
+    6,
+    "rain"
+   ],
+   [
+    21,
+    6,
+    "rain"
+   ],
+   [
+    22,
+    6,
+    "rain"
+   ],
+   [
+    23,
+    6,
+    "cloud"
+   ]
+  ]
+ },
  "stories": [
   {
    "id": "p1",
@@ -463,5 +553,11 @@
     }
    ]
   }
- ]
+ ],
+ "personal": {
+  "v": 1,
+  "iv": "1LrsKyKkwKg6sIcG",
+  "ct": "6ErZuUL7b4av9nCtxmW0a32jFuySbz9OfWyNr_OlfyR3ZePiq-PxytQfiOX2csQWZaEmrrUDT7jd8e0fNEzUYwjzoiIjCSjLMHMHs-DgTi9gOcgdv_9OoxL_TOuGuq9UaDjlvG6sXJnCv_aibW3MO1TUrWJQqILOLM4OcI3DDl8uhT6jAPzV8ZDIeR0qYTTJ4emebIdihlowdvcXH2vcbmQOiyHh7wp5n6QzMW-9V9xRMan-JCu9Ni-76EOROsU-B8fu8oZ8BQg7w91SMvuod6M6vk3SFevKELJHzl4ZRx2D90eGsd0T9Uc3X5u01v4Lgnl2dwWsvHydn-WEE9q5F8_MyOcNuEe-zsXIXt_cAP6JC8lnfVRcOHa6jcKZ951svq60OqLS9C9aDxW_SoG8VZhQHNeJwMcbqQS3D_xrPhLz6v90DAtWll_4yHOT1zfodhCyYkylM8kTKr-4PfHLvbdWVIu-Q36qCp766Rv_Hkps8CBBmxWJ9vyS_WG3ShX7KciSvpdAvUHOk0dASY9cef4m3jPGEAqReWCogJpoF5qavcxKaaN93a-ZXnJxeBRSFnOXqHP643YomT1Imci52Me0LiLqiomGprbKoj0RuenSgydBD-H9Z8nrVWaf5d82XjXVhrVaISRe1Q3c6oynbUbM3XjJLKvr_6WcQAsIldTJ9gGrBveKxEyBHUZbHTsMSROwpB3aWAdT2pgyhUHWZfW3wHfhllHLd83T8X_agl--xV37epmy8WGqeIt1P0jXGyBA3ydPVE4K73Nx02OPnF0nI4xX_vOeY_DMkzuXHRMgRqN2wVM1hKz1Ler_NrDDEL7k4bELQ-SX7iFRmd1f_jkIxNOvy0N9H3lSImOg8tqYLpHbqj1fZEeJDdSVJnHhwRayNhI1fQup85RZAn2fXKLSWWEVzSbQX8CSfVlm6kGyVehynOdJ0_76oP7z1rhOwAZ33ONpt1QUMUqZU9V-gFMSa4DiFCFqd1mPuiSM2weFTephVZBloHztnXcCkd3TzYZRrFwnMtxbWQNbNeT4mK64OrrtJ-dxTd9MfzT-AZGhUy3bYPDuXa0RsN94bGsGiGH-tz1HJoIsXFiC3_apRVU-",
+  "keys": []
+ }
 }
