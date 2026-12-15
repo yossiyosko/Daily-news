@@ -51,6 +51,11 @@ button{font:inherit;color:inherit}
 @keyframes wave{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(2deg)}}
 
 /* progress bars at the top, like stories */
+#arw{position:fixed;inset-inline-end:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:28;display:flex;flex-direction:column;gap:10px}
+#arw button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s,transform .2s;-webkit-tap-highlight-color:transparent}
+#arw button:active{transform:scale(.9)}
+#arw button[disabled]{opacity:0;pointer-events:none}
+#arw svg{width:22px;height:22px}
 #prog{position:fixed;top:0;inset-inline:0;z-index:30;display:flex;gap:4px;padding:6px 10px 0}
 #prog b{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
 #prog b i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s linear}
@@ -202,6 +207,7 @@ footer{padding:40px 20px 70px;text-align:center;color:var(--mute);font-size:14px
 <div id="bg"><i class="on"></i><i></i><i></i><i></i></div>
 <div id="sky" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
+<div id="arw"><button id="aup" type="button" aria-label="לקטע הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button id="adn" type="button" aria-label="לקטע הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div id="prog" aria-hidden="true"></div>
 <nav id="qn" class="off" aria-label="קפיצה לנושא"><div id="qnl"></div></nav>
 <main id="main"><section class="slide" id="cover"><div class="in-w"><p class="kick">טוען את מהדורת היום…</p></div></section></main>
@@ -430,6 +436,20 @@ function showToday(p){
 /* ---------- start ---------- */
 fetch("edition.json?v="+Date.now()).then(r=>r.json()).then(j=>{D=j;applyTheme(D.theme);render();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),300)}})
  .catch(()=>{document.getElementById("main").innerHTML='<section class="slide"><div class="in-w"><h1 class="disp">לא הצלחתי לטעון את המהדורה</h1><p>נסה לרענן את הדף.</p></div></section>'});
+</script>
+<script>
+(function(){
+ const up=document.getElementById("aup"),dn=document.getElementById("adn");
+ const tops=()=>[...document.querySelectorAll(".slide")].map(e=>({e,t:e.getBoundingClientRect().top+scrollY}));
+ const go=d=>{const y=scrollY,L=tops();let k=null;
+  if(d>0)k=L.find(o=>o.t>y+8);else k=[...L].reverse().find(o=>o.t<y-8);
+  if(k)scrollTo({top:k.t,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+ const st=()=>{const L=tops();if(!L.length){up.disabled=dn.disabled=true;return}
+  up.disabled=scrollY<8;dn.disabled=!L.some(o=>o.t>scrollY+8)};
+ up.onclick=()=>go(-1);dn.onclick=()=>go(1);
+ addEventListener("scroll",st,{passive:true});addEventListener("resize",st);
+ new MutationObserver(st).observe(document.querySelector("main")||document.body,{childList:true,subtree:false});st();
+})();
 </script>
 </body>
 </html>
