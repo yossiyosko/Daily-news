@@ -51,6 +51,41 @@ button{font:inherit;color:inherit}
 @keyframes wave{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(2deg)}}
 
 /* progress bars at the top, like stories */
+
+/* ---------- learn ---------- */
+.lp{margin-top:22px;display:grid;gap:10px;max-width:620px;margin-inline:auto;text-align:start}
+.lp .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.lp .bar{height:12px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.lp .bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--c3),var(--acc));transition:width 1.4s cubic-bezier(.2,.9,.2,1)}
+.lp .segs{display:flex;gap:4px}.lp .segs b{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14)}
+.lp .segs b.d{background:var(--acc)}.lp .segs b.c{background:var(--ink);box-shadow:0 0 0 2px var(--acc)}
+.lp small{color:var(--mute)}
+.chip{display:inline-block;margin-top:12px;padding:6px 14px;border-radius:999px;background:var(--acc);color:var(--c1);font-weight:900}
+.note{margin:14px auto 0;max-width:620px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border-inline-start:4px solid var(--acc);text-align:start}
+.lx{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+.lx h3{font:900 19px/1.3 Heebo;margin:16px 0 6px;color:var(--acc)}.lx h3:first-child{margin-top:0}
+.lx p{margin:0;font-size:16.5px;line-height:1.7}
+.lsvg{margin:0;padding:14px;border-radius:24px;background:var(--glass);border:1px solid var(--line)}
+.lsvg svg{width:100%;height:auto;display:block}.lsvg figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.yt{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,var(--c2),var(--c1));border:1px solid var(--line)}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt .pl{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;border:0;background:var(--acc);color:var(--c1);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
+.yt .pl:active{transform:scale(.92)}.yt .pl svg{width:34px;height:34px;margin-inline-start:4px}
+.yt .cap{position:absolute;inset-inline:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-weight:700;font-size:15px}
+.vmeta{margin:12px 0 0;font-size:14.5px;color:var(--mute)}.vmeta b{color:var(--ink)}
+.wf{margin:10px 0 0;padding-inline-start:20px}.wf li{margin:4px 0}
+.ex ol{margin:8px 0 0;padding-inline-start:22px}.ex li{margin:6px 0;line-height:1.6}
+.qz{margin-top:14px;display:grid;gap:12px}
+.qz .q{padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.qz .q p{margin:0 0 8px;font-weight:700}
+.qz button{display:block;width:100%;text-align:start;margin:6px 0;padding:10px 14px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font:inherit;font-size:15px}
+.qz button.ok{background:rgba(72,187,120,.35);border-color:#68d391}.qz button.no{background:rgba(229,62,62,.3);border-color:#fc8181}
+.qz .why{display:none;margin:6px 0 0;font-size:14.5px;color:var(--mute)}.qz .q.done .why{display:block}
+.fin{margin-top:18px;min-height:54px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--c1);font:900 17px Heebo;cursor:pointer;transition:transform .2s}
+.fin:active{transform:scale(.95)}.fin[aria-pressed=true]{background:var(--acc)}
+.lsrc{margin-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:820px){.lx{grid-template-columns:minmax(0,1fr)}}
 #arw{position:fixed;inset-inline-end:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:28;display:flex;flex-direction:column;gap:10px}
 #arw button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s,transform .2s;-webkit-tap-highlight-color:transparent}
 #arw button:active{transform:scale(.9)}
@@ -293,8 +328,9 @@ function render(){
  const tc=["var(--c3)","var(--c4)","var(--c2)","var(--acc)"];
  secs=[{id:"cover",n:"פתיחה"}];if(D.personal)secs.push({id:"today",n:"היום שלי"});if(W)secs.push({id:"weather",n:"מזג האוויר"});
  order.forEach(t=>secs.push({id:"t-"+t,n:TOPICS[t],t}));secs.push({id:"likes",n:"מה אהבת"});
- const tiles=secs.slice(1).map((s,i)=>{const c=s.t?st.filter(x=>x.t===s.t).length:"";const sub=s.id==="weather"&&W?`${W.hi}° · ${esc(W.short||"")}`:s.id==="today"?"נעול למכשיר שלך":s.id==="likes"?"הסימונים שלך":`${c} ידיעות`;
-  return `<a class="tile rv" data-fx="zoom" style="--d:${.25+i*.06}s;--tc:${tc[i%4]}" href="#${s.id}"><b>${s.t?c:s.id==="weather"&&W?W.hi+"°":"•"}</b><span>${esc(s.n)}</span><small>${sub}</small></a>`}).join("");
+ const LN=D.learn&&D.learn.unit?D.learn:null;if(LN)secs.push({id:"learn",n:"לימודי AI"});
+ const tiles=secs.slice(1).map((s,i)=>{const c=s.t?st.filter(x=>x.t===s.t).length:"";const sub=s.id==="weather"&&W?`${W.hi}° · ${esc(W.short||"")}`:s.id==="today"?"נעול למכשיר שלך":s.id==="likes"?"הסימונים שלך":s.id==="learn"?`יחידה ${esc(LN.unit)} · ${+LN.minutes||0} דק׳`:`${c} ידיעות`;
+  return `<a class="tile rv" data-fx="zoom" style="--d:${.25+i*.06}s;--tc:${tc[i%4]}" href="#${s.id}"><b>${s.t?c:s.id==="weather"&&W?W.hi+"°":s.id==="learn"?esc(LN.unit):"•"}</b><span>${esc(s.n)}</span><small>${sub}</small></a>`}).join("");
  let h=`<section class="slide" id="cover"><div class="in-w"><span class="kick rv">${esc(D.header||"")}</span>
  <h1 class="disp split" style="--d:.1s">${split(T.title||"החדשות שלי")}</h1>
  <p class="heb rv" style="--d:.35s">${esc(T.hebdate||"")}${T.extra?" · "+esc(T.extra):""}</p>
@@ -309,14 +345,69 @@ function render(){
   h+=`<section class="slide opener" id="t-${t}" data-sec="${t}"><div class="big disp" aria-hidden="true">${esc(TOPICS[t])}</div><div class="in-w"><div class="num rv" data-fx="zoom"><span data-count="${L.length}">0</span></div><h2 class="disp split">${split(TOPICS[t])}</h2><p class="rv" style="--d:.3s">${L.length===1?"ידיעה אחת":L.length+" ידיעות"} שבחרתי בשבילך</p></div></section>`;
   L.forEach((x,i)=>{h+=storyHTML(x,i+1,L.length,(k++)%2===1)})});
  h+=`<section class="slide" id="likes"><div class="in-w"><span class="kick rv">לומד אותך</span><h2 class="disp split" style="font-size:clamp(44px,8vw,96px)">${split("מה אהבת עד עכשיו")}</h2><div id="tally" style="margin-top:26px"></div><p id="tnote" class="rv" style="color:var(--mute)"></p></div></section>`;
+ if(LN)h+=learnHTML(LN);
  document.getElementById("main").innerHTML=h;
  document.getElementById("prog").innerHTML=secs.map(()=>"<b><i></i></b>").join("");
  document.getElementById("qnl").innerHTML=secs.slice(1).map(s=>`<a href="#${s.id}" data-q="${s.id}">${esc(s.n)}</a>`).join("");
  document.querySelectorAll("figure[data-id] img").forEach(img=>img.addEventListener("error",()=>nextImg(img)));
  if(W)hours(W.hours||[]);
- wire();observe();loadVotes();if(W)liveWeather(W);if(D.personal)today();
+ wire();observe();loadVotes();if(W)liveWeather(W);if(D.personal)today();if(LN)wireLearn(LN);
 }
 
+
+/* ---------- learn ---------- */
+const YTID=/^[A-Za-z0-9_-]{11}$/;
+function cleanSvg(t){try{const d=new DOMParser().parseFromString(String(t||""),"image/svg+xml");const r=d.documentElement;if(!r||r.nodeName!=="svg")return"";
+ r.querySelectorAll("script,foreignObject,iframe,image").forEach(n=>n.remove());
+ r.querySelectorAll("*").forEach(n=>[...n.attributes].forEach(a=>{if(/^on/i.test(a.name)||/javascript:/i.test(a.value)||(/href$/i.test(a.name)&&!/^#/.test(a.value)))n.removeAttribute(a.name)}));
+ [...r.attributes].forEach(a=>{if(/^on/i.test(a.name))r.removeAttribute(a.name)});return new XMLSerializer().serializeToString(r)}catch(e){return""}}
+function ytBox(v){if(!v||!YTID.test(v.id||""))return"";
+ const poster=v.poster===false?"":`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`;
+ return `<div class="yt" data-yt="${v.id}">${poster}<span class="cap">${esc(v.title)}</span><button class="pl" type="button" aria-label="נגן את הסרטון: ${esc(v.title)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
+ <p class="vmeta"><b>${esc(v.title)}</b> · ${esc(v.channel)}${v.who?" ("+esc(v.who)+")":""} · ${+v.minutes||"?"} דק׳${v.year?" · "+esc(v.year):""}${v.lang?" · "+esc(v.lang):""} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">לצפייה ביוטיוב</a></p>`}
+function learnHTML(L){
+ const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]};
+ const segs=tp.units.map(u=>`<b data-u="${esc(u)}"${u===L.unit?' class="c"':""}></b>`).join("");
+ let h=`<section class="slide opener" id="learn"><div class="big disp" aria-hidden="true">AI</div><div class="in-w"><span class="kick rv">${esc(L.name||"התדריך היומי – לימודי AI")}</span>
+ <h2 class="disp split" style="font-size:clamp(34px,7vw,82px)">${split(L.title)}</h2>
+ <p class="rv" style="--d:.25s">נושא ${+L.topic_no}: ${esc(L.topic)}</p><span class="chip rv" style="--d:.35s">⏱ ${+L.minutes||0} דקות</span>
+ ${L.repeat?`<p class="note rv">אותה יחידה שוב, הפעם מזווית אחרת.</p>`:""}${L.ask?`<p class="note rv">${esc(L.ask)}</p>`:""}
+ <div class="lp rv" style="--d:.4s"><div class="row"><span>יחידה ${+L.unit_no} מתוך ${+L.topic_units} בנושא</span><small id="lpT"></small></div><div class="segs">${segs}</div>
+ <div class="row" style="margin-top:8px"><span>כל הרשימה</span><small id="lpA">0 מתוך ${all.length} יחידות</small></div><div class="bar"><i id="lpB"></i></div></div></div></section>`;
+ const ex=(L.explain||[]).map(x=>`<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>`).join(""),svg=cleanSvg(L.svg);
+ h+=`<section class="slide" id="learn-a" data-q="learn"><div class="in-w"><span class="kick rv">יחידה ${esc(L.unit)} · ההסבר</span>${L.lead?`<p class="tag rv" style="margin:10px 0 18px">${esc(L.lead)}</p>`:""}
+ <div class="lx"><div class="panel rv" data-fx="right">${ex}</div>${svg?`<figure class="lsvg rv" data-fx="zoom">${svg}${L.svg_caption?`<figcaption>${esc(L.svg_caption)}</figcaption>`:""}</figure>`:""}</div></div></section>`;
+ const v=L.video;if(v&&YTID.test(v.id||"")){
+  h+=`<section class="slide" id="learn-v" data-q="learn"><div class="in-w" style="max-width:900px"><span class="kick rv">יחידה ${esc(L.unit)} · הסרטון</span><h2 class="disp split" style="font-size:clamp(30px,5vw,54px);margin:10px 0 16px">${split("לצפות ולהבין")}</h2>
+  <div class="rv" data-fx="zoom">${ytBox(v)}</div>${v.why?`<p class="diff rv" style="margin-top:12px">${esc(v.why)}</p>`:""}
+  ${(v.watch_for||[]).length?`<div class="rv"><b>שים לב ל:</b><ul class="wf">${v.watch_for.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}
+  ${L.deep&&YTID.test(L.deep.id||"")?`<details class="note rv" style="max-width:none"><summary><b>להעמקה (לא חובה):</b> ${esc(L.deep.title)}</summary><div style="margin-top:10px">${ytBox(L.deep)}</div></details>`:""}</div></section>`}
+ const E=L.exercise||{},Q=L.quiz||[];
+ h+=`<section class="slide" id="learn-p" data-q="learn"><div class="in-w" style="max-width:900px"><span class="kick rv">יחידה ${esc(L.unit)} · תרגול</span>
+ ${E.title?`<div class="panel ex rv" style="margin-top:14px"><h3 style="margin:0;color:var(--acc)">תרגיל: ${esc(E.title)}${E.minutes?` <small style="color:var(--mute);font-weight:500">(${+E.minutes} דק׳)</small>`:""}</h3><ol>${(E.steps||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${E.done_when?`<p class="diff" style="margin-top:10px"><b>סיימת כש:</b> ${esc(E.done_when)}</p>`:""}</div>`:""}
+ ${Q.length?`<h3 class="rv" style="margin:22px 0 0;font:900 22px Heebo">שאלות בדיקה</h3><div class="qz">${Q.map((q,i)=>`<div class="q rv" data-a="${+q.answer}"><p>${i+1}. ${esc(q.q)}</p>${q.options.map((o,j)=>`<button type="button" data-o="${j}">${esc(o)}</button>`).join("")}<p class="why">${esc(q.why||"")}</p></div>`).join("")}</div>`:""}
+ <div style="text-align:center"><button class="fin" id="fin" type="button" aria-pressed="false">סיימתי את היחידה של היום</button><p id="finS" aria-live="polite" style="color:var(--mute);margin:8px 0 0"></p></div>
+ ${(L.reading||[]).filter(r=>okUrl(r.url)).length?`<p class="lsrc">מקורות: ${(L.reading||[]).filter(r=>okUrl(r.url)).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>`).join(" · ")}</p>`:""}</div></section>`;
+ return h}
+function wireLearn(L){
+ document.querySelectorAll(".yt .pl").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".yt"),id=box.dataset.yt;if(!YTID.test(id))return;
+  const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1&playsinline=1`;f.title="סרטון";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+  box.innerHTML="";box.appendChild(f)}));
+ document.querySelectorAll(".qz .q").forEach(q=>q.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(q.classList.contains("done"))return;const a=+q.dataset.a;
+  q.querySelectorAll("button").forEach(x=>{if(+x.dataset.o===a)x.classList.add("ok")});if(+b.dataset.o!==a)b.classList.add("no");q.classList.add("done")})));
+ const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]},fin=document.getElementById("fin"),fs=document.getElementById("finS");let done=new Set();
+ const next=()=>{const i=all.indexOf(L.unit);return all[i+1]||""};
+ const paint=()=>{const n=all.filter(u=>done.has(u)).length,tn=tp.units.filter(u=>done.has(u)).length;
+  document.getElementById("lpA").textContent=`${n} מתוך ${all.length} יחידות`;document.getElementById("lpT").textContent=`${tn} מתוך ${tp.units.length} הושלמו`;
+  requestAnimationFrame(()=>{document.getElementById("lpB").style.width=(100*n/Math.max(1,all.length)).toFixed(1)+"%"});
+  document.querySelectorAll(".lp .segs b").forEach(b=>b.classList.toggle("d",done.has(b.dataset.u)));
+  const me=done.has(L.unit);fin.setAttribute("aria-pressed",String(me));fin.textContent=me?"✓ סיימת את היחידה":"סיימתי את היחידה של היום";
+  if(me&&!fs.dataset.busy)fs.textContent=next()?`מחר: יחידה ${next()}. לחיצה נוספת מבטלת.`:"סיימת את כל הרשימה!"};
+ (async()=>{try{const r=await fetch(SB+"news_learn?select=unit,done",{headers:H});if(r.ok)(await r.json()).forEach(x=>{if(x.done)done.add(x.unit)})}catch(e){}paint()})();
+ fin.addEventListener("click",async()=>{const nv=!done.has(L.unit);fs.dataset.busy=1;fs.textContent="שומר…";
+  try{const r=await fetch(SB+"news_learn?on_conflict=unit",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({unit:L.unit,done:nv,edition:D.edition,at:new Date().toISOString()})});
+   if(!r.ok)throw 0;nv?done.add(L.unit):done.delete(L.unit);delete fs.dataset.busy;fs.textContent=nv?"":"ביטלתי. היחידה תחכה לך.";paint()}catch(e){delete fs.dataset.busy;fs.textContent="לא הצלחתי לשמור. נסה שוב."}});
+}
 /* ---------- weather ---------- */
 function hours(list){
  const el=document.getElementById("hours");if(!el||!list.length)return;
@@ -349,7 +440,7 @@ function observe(){
  els.forEach(e=>io.observe(e));
  const bg=document.querySelectorAll("#bg i"),qn=document.getElementById("qn");
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const all=[...document.querySelectorAll(".slide")];const i=all.indexOf(e.target);bg.forEach((b,j)=>b.classList.toggle("on",j===i%4));
-  qn.classList.toggle("off",e.target.id==="cover");const sec=e.target.dataset.sec?"t-"+e.target.dataset.sec:e.target.id;document.querySelectorAll("#qnl a").forEach(a=>{const on=a.dataset.q===sec;a.classList.toggle("cur",on);if(on)a.scrollIntoView({inline:"center",block:"nearest"})})}),{threshold:.5});
+  qn.classList.toggle("off",e.target.id==="cover");const sec=e.target.dataset.q||(e.target.dataset.sec?"t-"+e.target.dataset.sec:e.target.id);document.querySelectorAll("#qnl a").forEach(a=>{const on=a.dataset.q===sec;a.classList.toggle("cur",on);if(on)a.scrollIntoView({inline:"center",block:"nearest"})})}),{threshold:.5});
  document.querySelectorAll(".slide").forEach(s=>so.observe(s));
  addEventListener("scroll",prog,{passive:true});prog();
 }
