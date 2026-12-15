@@ -166,6 +166,20 @@ figcaption{font-size:12.5px;color:var(--mute);padding:8px 6px 0}
 #likes .track i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--c3),var(--acc));transition:width 1.4s cubic-bezier(.2,.9,.2,1)}
 footer{padding:40px 20px 70px;text-align:center;color:var(--mute);font-size:14px}
 
+/* layout variants chosen by the daily theme */
+.L-bleed .story{padding:0;align-items:end}
+.L-bleed .story .in-w{display:block;width:100%;max-width:none}
+.L-bleed .story figure{position:absolute;inset:0}
+.L-bleed .story figure .box{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+.L-bleed .story figure .box::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--c1) 8%,transparent 70%)}
+.L-bleed .story figcaption{position:absolute;top:70px;inset-inline-start:14px;padding:4px 10px;border-radius:999px;background:var(--glass)}
+.L-bleed .story .panel{position:relative;max-width:720px;margin:0 auto 6vh;width:calc(100% - 28px)}
+.L-stack .story .in-w{grid-template-columns:minmax(0,1fr);max-width:860px;gap:20px}
+.L-stack .story.flip .in-w>figure{order:0}
+.L-stack .story figure .box{aspect-ratio:21/10}
+.L-stack .story .panel{text-align:center}
+.L-stack .story .vote{justify-content:center}
+.L-stack .diff{text-align:start}
 @media(max-width:820px){
  .story .in-w,#weather .in-w{grid-template-columns:minmax(0,1fr);gap:18px}
  .story.flip .in-w>figure{order:0}
@@ -223,6 +237,7 @@ function applyTheme(t){
  ["--c1","--c2","--c3","--c4"].forEach((v,i)=>p[i]&&r.setProperty(v,p[i]));
  if(hex(t.ink))r.setProperty("--ink",t.ink);if(hex(t.accent))r.setProperty("--acc",t.accent);
  if(typeof t.glass==="string"&&/^rgba?\([\d.,\s]+\)$/.test(t.glass))r.setProperty("--glass",t.glass);
+ if(["split","bleed","stack"].includes(t.layout))document.body.classList.add("L-"+t.layout);
  if(p[0])document.querySelector('meta[name=theme-color]').content=p[0];
  const f=FONTS[t.display];if(f){document.getElementById("fontlink").href=`https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=${f}&display=swap`;r.setProperty("--disp",`"${t.display}"`)}
  if(!reduce)sky([].concat(t.motif||[]).filter(m=>MOTIFS.includes(m)));
@@ -381,7 +396,7 @@ async function sendDev(dev){
  try{const r=await fetch(SB+"news_devices",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({code:dev.code,x:dev.x,y:dev.y})});
   if(r.ok||r.status===409){dev.sent=true;await kput(dev)}}catch(e){}
 }
-async function open(P,dev){
+async function openPersonal(P,dev){
  const e=(P.keys||[]).find(k=>k.code===dev.code);if(!e)return null;
  const epk=await crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:e.ex,y:e.ey,ext:true},{name:"ECDH",namedCurve:"P-256"},false,[]);
  const bits=await crypto.subtle.deriveBits({name:"ECDH",public:epk},dev.priv,256);
@@ -398,7 +413,7 @@ async function today(){
  if(!window.crypto?.subtle||!window.indexedDB){el.innerHTML=`<div class="lock card">${LOCK}<p>הדפדפן הזה לא תומך בפתיחת החלק המוצפן.</p></div>`;return}
  let dev=null;try{dev=await kget()}catch(e){}
  if(dev){if(!dev.sent)await sendDev(dev);
-  try{const p=await open(D.personal,dev);if(p){showToday(p);return}}catch(e){}
+  try{const p=await openPersonal(D.personal,dev);if(p){showToday(p);return}}catch(e){}
   el.innerHTML=`<div class="lock card rv in">${LOCK}<p style="font-size:19px;font-weight:700">המכשיר הזה מחכה לאישור</p><p>הקוד של המכשיר:</p><div class="code">${esc(dev.code)}</div><p style="color:var(--mute)">אם עוד לא עשית את זה, כתוב לי בצ'אט "הקוד של המכשיר הוא ${esc(dev.code)}". הקוד לא סודי: הוא רק מזהה את המכשיר. מהמהדורה הבאה אחרי האישור החלק הזה ייפתח כאן לבד.</p></div>`;return}
  el.innerHTML=`<div class="lock card rv in">${LOCK}<p style="font-size:19px;font-weight:700">החלק הזה נעול</p><p style="color:var(--mute)">כאן יופיעו היומן, התזכורות והמיילים החשובים של היום. הם שמורים באתר מוצפנים, ורק מכשיר שאישרת יכול לקרוא אותם.</p><button class="btn" id="pairBtn" type="button">לפתוח במכשיר הזה</button></div>`;
  document.getElementById("pairBtn").onclick=async e=>{e.target.disabled=true;e.target.textContent="יוצר מפתח…";try{await pair()}catch(err){}today()};
