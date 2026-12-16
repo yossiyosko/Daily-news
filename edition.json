@@ -185,25 +185,18 @@
    ],
    "img": [
     {
-     "u": "https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/12/14/SkWxtcQTx7x/SkWxtcQTx7x_1_115_1280_723_0_large.jpg",
-     "by": "חיים צח / לע\"מ",
-     "from": "ynet",
-     "link": "https://www.ynet.co.il/news/article/HJ600rE6lXl",
-     "alt": "ישיבת הממשלה"
+     "u": "https://2.a7.org/files/pictures/000/1205167.jpg",
+     "by": "Edi Israel/Flash90",
+     "from": "ערוץ 7",
+     "link": "https://www.israelnationalnews.com/news/438604",
+     "alt": "בית שרוף בקיבוץ בארי"
     },
     {
      "u": "https://www.israelhayom.co.il/wp-content/uploads/2026/12/14/SRAEL-EISENKOT-OCTOBER-7-INQUIRY_9-1280x853.jpg",
      "by": "",
      "from": "ישראל היום",
      "link": "https://www.israelhayom.co.il/news/politics/article/22059895",
-     "alt": "איזנקוט בישיבת הממשלה"
-    },
-    {
-     "u": "https://2.a7.org/files/pictures/000/1205167.jpg",
-     "by": "Edi Israel/Flash90",
-     "from": "ערוץ 7",
-     "link": "https://www.israelnationalnews.com/news/438604",
-     "alt": "קיבוץ בארי"
+     "alt": "מיגונית מכוסה מדבקות"
     }
    ]
   },
@@ -828,5 +821,5 @@
    }
   ]
  },
- "rev": 1797400657
+ "rev": 1797401027
 }
