@@ -513,7 +513,7 @@ async function loadVotes(){
 function tally(){
  const m={};Object.keys(TOPICS).forEach(t=>m[t]={l:0,d:0});
  all.filter(x=>x.edition!==D.edition).forEach(x=>{if(m[x.topic]){if(x.vote==="like")m[x.topic].l++;if(x.vote==="dislike")m[x.topic].d++}});
- Object.entries(votes).forEach(([id,v])=>{const t=byId[id]?.t;if(m[t]){if(v==="like")m[t].l++;if(v==="dislike")m[t].d++}});
+ Object.entries(votes).forEach(([id,v])=>{const t=byId[id]?.t||(all.find(x=>x.edition===D.edition&&x.story===id)||{}).topic;if(m[t]){if(v==="like")m[t].l++;if(v==="dislike")m[t].d++}});
  const mx=Math.max(1,...Object.values(m).map(o=>o.l+o.d));let tot=0;
  document.getElementById("tally").innerHTML=Object.entries(m).map(([t,o])=>{tot+=o.l+o.d;return `<div class="row"><span>${TOPICS[t]}</span><div class="track"><i data-w="${(100*o.l/mx).toFixed(0)}"></i></div><span>${o.l} 👍 · ${o.d} 👎</span></div>`}).join("");
  requestAnimationFrame(()=>document.querySelectorAll("#tally i").forEach(i=>i.style.width=i.dataset.w+"%"));
