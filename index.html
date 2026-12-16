@@ -69,6 +69,7 @@ button{font:inherit;color:inherit}
 .car .why{margin:0 0 6px;color:var(--mute);font-size:15px}
 .car .go{display:inline-block;margin-top:8px;font-weight:700;background:var(--acc);color:#0b1d3a;text-decoration:none;border-radius:12px;padding:8px 16px}
 .cars-note{color:var(--mute);font-size:14px;margin-top:18px}
+.yt .resume{position:absolute;inset-inline-start:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;z-index:2}
 .ref-note{margin:12px auto 0;max-width:520px;border:1px solid var(--line);border-inline-start:4px solid #4ade80;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px;text-align:start;background:rgba(0,0,0,.18)}.ref-note.off{border-inline-start-color:#f87171}.ref-note span{opacity:.85}.ref-note a{color:var(--accent);text-decoration:underline}
 .cars-ref{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px}
 
@@ -453,10 +454,29 @@ function learnHTML(L){
   <div style="text-align:center"><button class="fin" type="button" data-p="${esc(pid)}" aria-pressed="false">סיימתי את החלק הזה</button><p class="finS" aria-live="polite" style="color:var(--mute);margin:8px 0 0"></p></div>
   ${last&&(L.reading||[]).filter(r=>okUrl(r.url)).length?`<p class="lsrc">מקורות: ${(L.reading||[]).filter(r=>okUrl(r.url)).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>`).join(" · ")}</p>`:""}</div></section>`});
  return h}
+/* ---------- video position: resume where he stopped ---------- */
+const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+const VPK=id=>"vpos:"+id;
+async function vposGet(id){let loc=null;try{loc=JSON.parse(localStorage.getItem(VPK(id))||"null")}catch(e){}
+ try{const r=await fetch(SB+"news_video_pos?select=sec,dur,at&vid=eq."+id,{headers:H});if(r.ok){const j=(await r.json())[0];if(j&&(!loc||new Date(j.at)>=new Date(loc.at)))return j}}catch(e){}return loc}
+function vposSave(id,sec,dur,keep){sec=Math.floor(sec);if(!(sec>=0))return;const row={vid:id,sec,dur:dur?Math.floor(dur):null,at:new Date().toISOString()};
+ try{localStorage.setItem(VPK(id),JSON.stringify(row))}catch(e){}
+ fetch(SB+"news_video_pos?on_conflict=vid",{method:"POST",keepalive:!!keep,headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(row)}).catch(()=>{})}
+function vposTrack(f,id){let cur=0,dur=0,last=-1,state=-1;
+ const hello=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:id,channel:"widget"}),"*")}catch(e){}};
+ f.addEventListener("load",()=>{hello();setTimeout(hello,1500)});
+ const flush=keep=>{if(cur>0&&Math.floor(cur)!==last){last=Math.floor(cur);vposSave(id,cur,dur,keep)}};
+ addEventListener("message",e=>{if(e.source!==f.contentWindow||!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+  const i=d&&d.info;if(!i)return;if(typeof i.currentTime==="number")cur=i.currentTime;if(typeof i.duration==="number"&&i.duration>0)dur=i.duration;
+  if(typeof i.playerState==="number"&&i.playerState!==state){state=i.playerState;if(state===2||state===0)flush(false)}});
+ const iv=setInterval(()=>{if(!f.isConnected){clearInterval(iv);return}if(state===1&&Math.floor(cur)-last>=10)flush(false)},2000);
+ addEventListener("pagehide",()=>flush(true));document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush(true)})}
 function wireLearn(L){
- document.querySelectorAll(".yt .pl").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".yt"),id=box.dataset.yt;if(!YTID.test(id))return;
-  const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1&playsinline=1`;f.title="סרטון";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
-  box.innerHTML="";box.appendChild(f)}));
+ document.querySelectorAll(".yt").forEach(box=>{const id=box.dataset.yt;if(!YTID.test(id))return;vposGet(id).then(p=>{if(p&&p.sec>=10){const c=document.createElement("span");c.className="resume";c.textContent=`ממשיך מ־${mmss(p.sec)}`;box.appendChild(c)}})});
+ document.querySelectorAll(".yt .pl").forEach(b=>b.addEventListener("click",async()=>{const box=b.closest(".yt"),id=box.dataset.yt;if(!YTID.test(id))return;
+  const p=await vposGet(id),st=p&&p.sec>=10&&!(p.dur&&p.sec>p.dur-15)?Math.max(0,p.sec-3):0;
+  const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&cc_load_policy=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${st?"&start="+st:""}`;f.title="סרטון";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+  box.innerHTML="";box.appendChild(f);vposTrack(f,id)}));
  document.querySelectorAll(".qz .q").forEach(q=>q.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(q.classList.contains("done"))return;const a=+q.dataset.a;
   q.querySelectorAll("button").forEach(x=>{if(+x.dataset.o===a)x.classList.add("ok")});if(+b.dataset.o!==a)b.classList.add("no");q.classList.add("done")})));
  const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]},PS=(L.parts||[]).map(p=>`${L.unit}/${+p.n}`);let done=new Set();
@@ -474,9 +494,10 @@ function wireLearn(L){
  (async()=>{try{const r=await fetch(SB+"news_learn?select=unit,done",{headers:H});if(r.ok)(await r.json()).forEach(x=>{if(x.done)done.add(x.unit)})}catch(e){}paint()})();
  const save=rows=>fetch(SB+"news_learn?on_conflict=unit",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows)});
  document.querySelectorAll(".fin[data-p]").forEach(fin=>fin.addEventListener("click",async()=>{const pid=fin.dataset.p,s=fin.nextElementSibling,nv=!done.has(pid),at=new Date().toISOString();s.dataset.busy=1;s.textContent="שומר…";
-  const after=new Set(done);nv?after.add(pid):after.delete(pid);const whole=PS.every(p=>after.has(p));
-  const rows=[{unit:pid,done:nv,edition:D.edition,at}];if(whole!==done.has(L.unit)&&(whole||!nv))rows.push({unit:L.unit,done:whole,edition:D.edition,at});
-  try{const r=await save(rows);if(!r.ok)throw 0;rows.forEach(x=>x.done?done.add(x.unit):done.delete(x.unit));delete s.dataset.busy;paint();if(!nv)s.textContent="ביטלתי. החלק יחכה לך."}
+  const after=new Set(done),upto=PS.indexOf(pid),mark=nv?PS.slice(0,upto+1).filter(p=>p===pid||!done.has(p)):[pid];
+  mark.forEach(p=>nv?after.add(p):after.delete(p));const whole=PS.every(p=>after.has(p));
+  const rows=mark.map(p=>({unit:p,done:nv,edition:D.edition,at}));if(whole!==done.has(L.unit)&&(whole||!nv))rows.push({unit:L.unit,done:whole,edition:D.edition,at});
+  try{const r=await save(rows);if(!r.ok)throw 0;rows.forEach(x=>x.done?done.add(x.unit):done.delete(x.unit));delete s.dataset.busy;paint();if(!nv)s.textContent="ביטלתי. החלק יחכה לך.";else if(mark.length>1)s.textContent="סימנתי גם את החלקים שלפניו. "+s.textContent}
   catch(e){delete s.dataset.busy;s.textContent="לא הצלחתי לשמור. נסה שוב."}}));
 }
 /* ---------- weather ---------- */
