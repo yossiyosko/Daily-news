@@ -19,7 +19,7 @@ W=$(mktemp -d); git clone --depth 30 https://github.com/yossiyosko/Daily-news "$
   ```
   python3 scripts/publish_supabase.py edition.json "$W/pub"
   ```
-  Send each file in `$W/pub` with execute_sql, in name order, exactly as written (00-clear.sql, 01.sql, 02.sql …, 99-finish.sql). Each chunk returns ok=true. 99-finish.sql must return ok=true; if not, run the query in check.txt, resend the chunks whose md5 differs, then 99-finish.sql again.
+  Send each file in `$W/pub` with execute_sql, in name order, exactly as written (01.sql, 02.sql …, 99-finish.sql). The files only insert and update; never add a DELETE, because the connector stops and asks the owner before running one and nobody answers in a scheduled run. Each chunk returns ok=true. 99-finish.sql must return ok=true; if not, run the query in check.txt, resend the chunks whose md5 differs, then 99-finish.sql again.
 - The page loads both `edition.json` from the repo and the newest row of `news_editions`, and shows the newer one (by edition date, then by "rev"). The script sets "rev" itself and inlines car photos as small data URLs.
 
 ## 2. Read the inputs

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn edition.json into SQL for publishing to Supabase (table news_editions), for runs that cannot push to GitHub.
 Usage: python3 scripts/publish_supabase.py edition.json OUTDIR
-Writes OUTDIR/00-clear.sql, OUTDIR/01.sql ... (one chunk each), OUTDIR/99-finish.sql and OUTDIR/check.txt.
+Writes OUTDIR/01.sql ... (one chunk each), OUTDIR/99-finish.sql and OUTDIR/check.txt.
 Send each .sql file, in order, unchanged, to the Supabase execute_sql tool (project xrrvtqthsgpsciulbsxj).
 99-finish.sql answers ok=true only when the stored edition is byte-identical to this one; if it says false,
 run the query in check.txt, resend every chunk whose md5 differs, then send 99-finish.sql again.
@@ -36,7 +36,6 @@ os.makedirs(out, exist_ok=True)
 for f in os.listdir(out):
     if f.endswith(".sql") or f == "check.txt":
         os.remove(os.path.join(out, f))
-open(f"{out}/00-clear.sql", "w").write(f"delete from public.news_edition_parts where edition='{E}';")
 N = 9000
 parts = [body[i:i + N] for i in range(0, len(body), N)]
 md5s = []
