@@ -52,6 +52,24 @@ button{font:inherit;color:inherit}
 
 /* progress bars at the top, like stories */
 
+/* ---------- cars ---------- */
+.cars{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.car{background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:start}
+.car figure{margin:0;position:relative;aspect-ratio:3/1;background:rgba(255,255,255,.06)}
+.car figure img{width:100%;height:100%;object-fit:cover;display:block}
+.car figcaption{position:absolute;bottom:6px;inset-inline-start:8px;font-size:11px;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:8px}
+.car .cb{padding:16px 18px 18px}
+.car .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.car h3{margin:0;font-size:22px;line-height:1.25}
+.car .sc{flex:none;text-align:center;background:linear-gradient(135deg,var(--c3),var(--acc));color:#0b1d3a;border-radius:14px;padding:4px 12px;font-weight:900;font-size:26px;line-height:1.1}
+.car .sc small{display:block;font-size:11px;font-weight:700}
+.car .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0;list-style:none}
+.car .facts li{background:rgba(255,255,255,.1);border-radius:10px;padding:3px 10px;font-size:14px}
+.car .why{margin:0 0 6px;color:var(--mute);font-size:15px}
+.car .go{display:inline-block;margin-top:8px;font-weight:700;background:var(--acc);color:#0b1d3a;text-decoration:none;border-radius:12px;padding:8px 16px}
+.cars-note{color:var(--mute);font-size:14px;margin-top:18px}
+.cars-ref{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px}
+
 /* ---------- learn ---------- */
 .lp{margin-top:22px;display:grid;gap:10px;max-width:620px;margin-inline:auto;text-align:start}
 .lp .row{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
@@ -328,9 +346,10 @@ function render(){
  const tc=["var(--c3)","var(--c4)","var(--c2)","var(--acc)"];
  secs=[{id:"cover",n:"פתיחה"}];if(D.personal)secs.push({id:"today",n:"היום שלי"});if(W)secs.push({id:"weather",n:"מזג האוויר"});
  order.forEach(t=>secs.push({id:"t-"+t,n:TOPICS[t],t}));secs.push({id:"likes",n:"מה אהבת"});
+ const CR=D.cars&&D.cars.date?D.cars:null;if(CR)secs.push({id:"cars",n:"רכב"});
  const LN=D.learn&&D.learn.unit?D.learn:null;if(LN)secs.push({id:"learn",n:"לימודי AI"});
- const tiles=secs.slice(1).map((s,i)=>{const c=s.t?st.filter(x=>x.t===s.t).length:"";const sub=s.id==="weather"&&W?`${W.hi}° · ${esc(W.short||"")}`:s.id==="today"?"נעול למכשיר שלך":s.id==="likes"?"הסימונים שלך":s.id==="learn"?`יחידה ${esc(LN.unit)} · ${+LN.minutes||0} דק׳`:`${c} ידיעות`;
-  return `<a class="tile rv" data-fx="zoom" style="--d:${.25+i*.06}s;--tc:${tc[i%4]}" href="#${s.id}"><b>${s.t?c:s.id==="weather"&&W?W.hi+"°":s.id==="learn"?esc(LN.unit):"•"}</b><span>${esc(s.n)}</span><small>${sub}</small></a>`}).join("");
+ const tiles=secs.slice(1).map((s,i)=>{const c=s.t?st.filter(x=>x.t===s.t).length:"";const sub=s.id==="weather"&&W?`${W.hi}° · ${esc(W.short||"")}`:s.id==="today"?"נעול למכשיר שלך":s.id==="likes"?"הסימונים שלך":s.id==="learn"?`יחידה ${esc(LN.unit)} · ${+LN.minutes||0} דק׳`:s.id==="cars"?`ברמת הסוויפט ומעלה`:`${c} ידיעות`;
+  return `<a class="tile rv" data-fx="zoom" style="--d:${.25+i*.06}s;--tc:${tc[i%4]}" href="#${s.id}"><b>${s.t?c:s.id==="weather"&&W?W.hi+"°":s.id==="learn"?esc(LN.unit):s.id==="cars"?(CR.items||[]).length:"•"}</b><span>${esc(s.n)}</span><small>${sub}</small></a>`}).join("");
  let h=`<section class="slide" id="cover"><div class="in-w"><span class="kick rv">${esc(D.header||"")}</span>
  <h1 class="disp split" style="--d:.1s">${split(T.title||"החדשות שלי")}</h1>
  <p class="heb rv" style="--d:.35s">${esc(T.hebdate||"")}${T.extra?" · "+esc(T.extra):""}</p>
@@ -345,6 +364,7 @@ function render(){
   h+=`<section class="slide opener" id="t-${t}" data-sec="${t}"><div class="big disp" aria-hidden="true">${esc(TOPICS[t])}</div><div class="in-w"><div class="num rv" data-fx="zoom"><span data-count="${L.length}">0</span></div><h2 class="disp split">${split(TOPICS[t])}</h2><p class="rv" style="--d:.3s">${L.length===1?"ידיעה אחת":L.length+" ידיעות"} שבחרתי בשבילך</p></div></section>`;
   L.forEach((x,i)=>{h+=storyHTML(x,i+1,L.length,(k++)%2===1)})});
  h+=`<section class="slide" id="likes"><div class="in-w"><span class="kick rv">לומד אותך</span><h2 class="disp split" style="font-size:clamp(44px,8vw,96px)">${split("מה אהבת עד עכשיו")}</h2><div id="tally" style="margin-top:26px"></div><p id="tnote" class="rv" style="color:var(--mute)"></p></div></section>`;
+ if(CR)h+=carsHTML(CR);
  if(LN)h+=learnHTML(LN);
  document.getElementById("main").innerHTML=h;
  document.getElementById("prog").innerHTML=secs.map(()=>"<b><i></i></b>").join("");
@@ -354,6 +374,29 @@ function render(){
  wire();observe();loadVotes();if(W)liveWeather(W);if(D.personal)today();if(LN)wireLearn(LN);
 }
 
+
+/* ---------- cars ---------- */
+const CARID=/^[a-z0-9]{8}$/,CARIMG=/^img\/cars\/[a-z0-9]{8}\.jpg$/;
+const nf=n=>(+n||0).toLocaleString("he-IL");
+function carsHTML(C){
+ const items=(C.items||[]).filter(x=>CARID.test(x.id||""));
+ const R=C.ref||{};
+ let h=`<section class="slide opener" id="cars"><div class="big disp" aria-hidden="true">רכב</div><div class="in-w"><div class="num rv" data-fx="zoom"><span data-count="${items.length}">0</span></div>
+ <h2 class="disp split">${split("רכבים חדשים ביד 2")}</h2>
+ <p class="rv" style="--d:.3s">${C.blocked?esc(C.blocked):items.length?(items.length===1?"רכב אחד חדש":items.length+" רכבים חדשים")+` עם ציון ${esc(C.threshold)} ומעלה`:`היום לא עלה ליד 2 רכב חדש ברמת הסוויפט`}</p>
+ <span class="cars-ref rv" style="--d:.4s">רף ההשוואה: ${esc(R.name||"סוזוקי סוויפט 2009")} · ציון ${esc(C.threshold)}</span></div></section>`;
+ if(items.length){
+  h+=`<section class="slide" id="cars-list" data-q="cars"><div class="in-w" style="max-width:1100px"><span class="kick rv">נבדקו ${nf(C.checked)} מודעות שעלו מ־${esc(C.since||"")}</span><div class="cars">`;
+  items.forEach((x,i)=>{const url="https://www.yad2.co.il/vehicles/item/"+x.id;
+   h+=`<article class="car rv" data-fx="zoom" style="--d:${.1+i*.08}s">${CARIMG.test(x.img||"")?`<figure><img src="${esc(x.img)}" alt="${esc(x.model)}" loading="lazy"><figcaption>מתוך יד2</figcaption></figure>`:""}
+   <div class="cb"><div class="top"><div><h3>${esc(x.model)} ${esc(x.year)}</h3><span style="color:var(--mute);font-size:14px">${esc(x.sub||"")}</span></div><div class="sc">${esc(x.score)}<small>ציון</small></div></div>
+   <ul class="facts"><li>${nf(x.price)} ₪</li><li>${nf(x.km)} ק״מ</li><li>יד ${esc(x.hand)}</li><li>${esc(x.city)}</li>${x.seller?`<li>${esc(x.seller)}</li>`:""}${x.posted?`<li>עלה ב־${esc(x.posted)}</li>`:""}</ul>
+   ${x.why?`<p class="why">${esc(x.why)}</p>`:""}${x.check?`<p class="why"><b>לבדוק:</b> ${esc(x.check)}</p>`:""}
+   <a class="go" href="${url}" target="_blank" rel="noopener noreferrer">למודעה ביד 2</a></div></article>`});
+  h+=`</div>${C.note?`<p class="cars-note rv">${esc(C.note)}</p>`:""}</div></section>`;
+ }
+ return h;
+}
 
 /* ---------- learn ---------- */
 const YTID=/^[A-Za-z0-9_-]{11}$/;
