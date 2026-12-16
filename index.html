@@ -70,6 +70,7 @@ button{font:inherit;color:inherit}
 .car .go{display:inline-block;margin-top:8px;font-weight:700;background:var(--acc);color:#0b1d3a;text-decoration:none;border-radius:12px;padding:8px 16px}
 .cars-note{color:var(--mute);font-size:14px;margin-top:18px}
 .yt .resume{position:absolute;inset-inline-start:10px;top:10px;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;z-index:2}
+.vsum ol{margin:8px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px}.vsum li{line-height:1.55}.vsum .ts{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}.vsum .terms{margin-top:10px;font-size:14px;opacity:.9}
 .ref-note{margin:12px auto 0;max-width:520px;border:1px solid var(--line);border-inline-start:4px solid #4ade80;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px;text-align:start;background:rgba(0,0,0,.18)}.ref-note.off{border-inline-start-color:#f87171}.ref-note span{opacity:.85}.ref-note a{color:var(--accent);text-decoration:underline}
 .cars-ref{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px}
 
@@ -424,13 +425,16 @@ function ytBox(v){if(!v||!YTID.test(v.id||""))return"";
  const poster=v.poster===false?"":`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`;
  return `<div class="yt" data-yt="${v.id}">${poster}<span class="cap"><bdi>${esc(v.title)}</bdi></span><button class="pl" type="button" aria-label="נגן את הסרטון: ${esc(v.title)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
  <p class="vmeta"><b><bdi>${esc(v.title)}</bdi></b> · <bdi>${esc(v.channel)}</bdi>${v.who?" ("+esc(v.who)+")":""} · ${+v.minutes||"?"} דק׳${v.year?" · "+esc(v.year):""}${v.lang?" · "+esc(v.lang):""} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">לצפייה ביוטיוב</a></p>`}
+function vSum(S){const pts=(S&&S.points||[]).filter(x=>x&&(x.h||x.p));if(!pts.length)return "";
+ const terms=(S.terms||[]).filter(x=>x&&x.en&&x.he);
+ return `<div class="panel vsum rv" style="margin-top:14px"><h3>סיכום הסרטון בעברית</h3>${S.basis?`<p class="diff">${esc(S.basis)}</p>`:""}<ol>${pts.map(x=>`<li>${x.t?`<span class="ts">${esc(x.t)}</span> `:""}${x.h?`<b>${esc(x.h)}.</b> `:""}${esc(x.p||"")}</li>`).join("")}</ol>${terms.length?`<p class="terms"><b>מילים באנגלית שחוזרות בסרטון:</b> ${terms.map(x=>`<bdi dir="ltr">${esc(x.en)}</bdi> = ${esc(x.he)}`).join(" · ")}</p>`:""}</div>`}
 function partBody(P,L){
  let h="";const ex=(P.explain||[]).map(x=>`<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>`).join(""),svg=cleanSvg(P.svg);
  if(ex||svg)h+=`<div class="lx${svg&&ex?"":" one"}">${ex?`<div class="panel rv" data-fx="right">${ex}</div>`:""}${svg?`<figure class="lsvg rv" data-fx="zoom">${svg}${P.svg_caption?`<figcaption>${esc(P.svg_caption)}</figcaption>`:""}</figure>`:""}</div>`;
  const v=P.video;if(v&&YTID.test(v.id||"")){
   h+=`<div class="rv" data-fx="zoom">${ytBox(v)}</div>${v.why?`<p class="diff rv" style="margin-top:12px">${esc(v.why)}</p>`:""}
-  ${(v.watch_for||[]).length?`<div class="rv"><b>שים לב ל:</b><ul class="wf">${v.watch_for.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}
-  ${P.deep&&YTID.test(P.deep.id||"")?`<details class="note rv" style="max-width:none"><summary><b>להעמקה (לא חובה):</b> ${esc(P.deep.title)}</summary><div style="margin-top:10px">${ytBox(P.deep)}</div></details>`:""}`}
+  ${(v.watch_for||[]).length?`<div class="rv"><b>שים לב ל:</b><ul class="wf">${v.watch_for.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}${vSum(v.summary)||`<p class="diff rv" style="margin-top:12px">סיכום בעברית לסרטון הזה עוד לא מוכן: עדיין לא הצלחתי לקרוא את התמלול שלו.</p>`}
+  ${P.deep&&YTID.test(P.deep.id||"")?`<details class="note rv" style="max-width:none"><summary><b>להעמקה (לא חובה):</b> ${esc(P.deep.title)}</summary><div style="margin-top:10px">${ytBox(P.deep)}</div>${vSum(P.deep.summary)}</details>`:""}`}
  const E=P.exercise;if(E&&(E.steps||[]).length)h+=`<div class="panel ex rv" style="margin-top:14px"><ol>${E.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${E.done_when?`<p class="diff" style="margin-top:10px"><b>סיימת כש:</b> ${esc(E.done_when)}</p>`:""}</div>`;
  const Q=P.quiz||[];if(Q.length)h+=`<div class="qz">${Q.map((q,i)=>`<div class="q rv" data-a="${+q.answer}"><p>${i+1}. ${esc(q.q)}</p>${q.options.map((o,j)=>`<button type="button" data-o="${j}">${esc(o)}</button>`).join("")}<p class="why">${esc(q.why||"")}</p></div>`).join("")}</div>`;
  return h}

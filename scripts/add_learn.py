@@ -34,6 +34,12 @@ for k, p in enumerate(parts, 1):
         v = p.get(f)
         if v and not re.fullmatch(r"[A-Za-z0-9_-]{11}", v.get("id", "")):
             sys.exit(f"part {k}: bad {f} id")
+        if v:
+            pts = (v.get("summary") or {}).get("points") or []
+            if not pts:
+                print(f"WARNING part {k}: {f} has no Hebrew summary yet; add one from its transcript, or say in the report that it is missing")
+            elif not 4 <= len(pts) <= 12 or any(not (x.get("h") or x.get("p")) or len(x.get("p", "")) > 500 for x in pts):
+                sys.exit(f"part {k}: {f} summary must have 4-12 points, each with h or p (p up to 500 chars)")
     if re.search(r"<script|on\w+\s*=|javascript:|<foreignObject", p.get("svg") or "", re.I):
         sys.exit(f"part {k}: unsafe svg")
     q = p.get("quiz") or []
