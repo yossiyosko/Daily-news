@@ -1,0 +1,5 @@
+*.pyc
+devices.json
+personal*.json
+private/
+scripts/__pycache__/

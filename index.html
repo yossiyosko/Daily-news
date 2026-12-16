@@ -376,7 +376,7 @@ function render(){
 
 
 /* ---------- cars ---------- */
-const CARID=/^[a-z0-9]{8}$/,CARIMG=/^img\/cars\/[a-z0-9]{8}\.jpg$/;
+const CARID=/^[a-z0-9]{8}$/,CARIMG=/^(img\/cars\/[a-z0-9]{8}\.jpg|data:image\/jpeg;base64,[A-Za-z0-9+\/]+={0,2})$/;
 const nf=n=>(+n||0).toLocaleString("he-IL");
 function carsHTML(C){
  const items=(C.items||[]).filter(x=>CARID.test(x.id||""));
@@ -568,7 +568,16 @@ function showToday(p){
 }
 
 /* ---------- start ---------- */
-fetch("edition.json?v="+Date.now()).then(r=>r.json()).then(j=>{D=j;applyTheme(D.theme);render();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),300)}})
+/* the newest edition wins: edition.json in the repo, or the one the daily run published to Supabase */
+async function loadEdition(){
+ const local=fetch("edition.json?v="+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+ const remote=fetch(SB+"news_editions?select=edition,body&order=edition.desc&limit=1",{headers:H}).then(r=>r.ok?r.json():[]).then(a=>{try{return a.length?JSON.parse(a[0].body):null}catch(e){return null}}).catch(()=>null);
+ const [l,r]=await Promise.all([local,remote]);
+ const ok=x=>x&&typeof x.edition==="string"&&Array.isArray(x.stories);
+ if(ok(l)&&ok(r))return (r.edition>l.edition||(r.edition===l.edition&&(r.rev||0)>(l.rev||0)))?r:l;
+ if(ok(r))return r; if(ok(l))return l; throw new Error("no edition");
+}
+loadEdition().then(j=>{D=j;applyTheme(D.theme);render();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),300)}})
  .catch(()=>{document.getElementById("main").innerHTML='<section class="slide"><div class="in-w"><h1 class="disp">לא הצלחתי לטעון את המהדורה</h1><p>נסה לרענן את הדף.</p></div></section>'});
 </script>
 <script>
