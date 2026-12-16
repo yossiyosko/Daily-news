@@ -63,11 +63,13 @@ button{font:inherit;color:inherit}
 .car h3{margin:0;font-size:22px;line-height:1.25}
 .car .sc{flex:none;text-align:center;background:linear-gradient(135deg,var(--c3),var(--acc));color:#0b1d3a;border-radius:14px;padding:4px 12px;font-weight:900;font-size:26px;line-height:1.1}
 .car .sc small{display:block;font-size:11px;font-weight:700}
+.car .cvote{margin:12px 0 4px}.car .cvote button{min-height:40px;padding:0 14px;font-size:14.5px}
 .car .facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;padding:0;list-style:none}
 .car .facts li{background:rgba(255,255,255,.1);border-radius:10px;padding:3px 10px;font-size:14px}
 .car .why{margin:0 0 6px;color:var(--mute);font-size:15px}
 .car .go{display:inline-block;margin-top:8px;font-weight:700;background:var(--acc);color:#0b1d3a;text-decoration:none;border-radius:12px;padding:8px 16px}
 .cars-note{color:var(--mute);font-size:14px;margin-top:18px}
+.ref-note{margin:12px auto 0;max-width:520px;border:1px solid var(--line);border-inline-start:4px solid #4ade80;border-radius:12px;padding:10px 14px;font-size:15px;display:flex;flex-direction:column;gap:4px;text-align:start;background:rgba(0,0,0,.18)}.ref-note.off{border-inline-start-color:#f87171}.ref-note span{opacity:.85}.ref-note a{color:var(--accent);text-decoration:underline}
 .cars-ref{display:inline-block;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px}
 
 /* ---------- learn ---------- */
@@ -93,6 +95,13 @@ button{font:inherit;color:inherit}
 .yt .cap{position:absolute;inset-inline:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-weight:700;font-size:15px}
 .vmeta{margin:12px 0 0;font-size:14.5px;color:var(--mute)}.vmeta b{color:var(--ink)}
 .wf{margin:10px 0 0;padding-inline-start:20px}.wf li{margin:4px 0}
+.lx.one{grid-template-columns:1fr}
+.plist{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:6px}
+.plist a{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:15px}
+.plist a small{color:var(--mute);white-space:nowrap}
+.plist a.d{opacity:.6}.plist a.d span::before{content:"✓ ";color:var(--acc);font-weight:900}
+.plist a.c{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.lp .segs b[data-p].d{background:var(--acc)}
 .ex ol{margin:8px 0 0;padding-inline-start:22px}.ex li{margin:6px 0;line-height:1.6}
 .qz{margin-top:14px;display:grid;gap:12px}
 .qz .q{padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
@@ -348,7 +357,7 @@ function render(){
  order.forEach(t=>secs.push({id:"t-"+t,n:TOPICS[t],t}));secs.push({id:"likes",n:"מה אהבת"});
  const CR=D.cars&&D.cars.date?D.cars:null;if(CR)secs.push({id:"cars",n:"רכב"});
  const LN=D.learn&&D.learn.unit?D.learn:null;if(LN)secs.push({id:"learn",n:"לימודי AI"});
- const tiles=secs.slice(1).map((s,i)=>{const c=s.t?st.filter(x=>x.t===s.t).length:"";const sub=s.id==="weather"&&W?`${W.hi}° · ${esc(W.short||"")}`:s.id==="today"?"נעול למכשיר שלך":s.id==="likes"?"הסימונים שלך":s.id==="learn"?`יחידה ${esc(LN.unit)} · ${+LN.minutes||0} דק׳`:s.id==="cars"?`ברמת הסוויפט ומעלה`:`${c} ידיעות`;
+ const tiles=secs.slice(1).map((s,i)=>{const c=s.t?st.filter(x=>x.t===s.t).length:"";const sub=s.id==="weather"&&W?`${W.hi}° · ${esc(W.short||"")}`:s.id==="today"?"נעול למכשיר שלך":s.id==="likes"?"הסימונים שלך":s.id==="learn"?`יחידה ${esc(LN.unit)} · ${(LN.parts||[]).length} חלקים קצרים`:s.id==="cars"?`ברמת הסוויפט ומעלה`:`${c} ידיעות`;
   return `<a class="tile rv" data-fx="zoom" style="--d:${.25+i*.06}s;--tc:${tc[i%4]}" href="#${s.id}"><b>${s.t?c:s.id==="weather"&&W?W.hi+"°":s.id==="learn"?esc(LN.unit):s.id==="cars"?(CR.items||[]).length:"•"}</b><span>${esc(s.n)}</span><small>${sub}</small></a>`}).join("");
  let h=`<section class="slide" id="cover"><div class="in-w"><span class="kick rv">${esc(D.header||"")}</span>
  <h1 class="disp split" style="--d:.1s">${split(T.title||"החדשות שלי")}</h1>
@@ -378,13 +387,18 @@ function render(){
 /* ---------- cars ---------- */
 const CARID=/^[a-z0-9]{8}$/,CARIMG=/^(img\/cars\/[a-z0-9]{8}\.jpg|data:image\/jpeg;base64,[A-Za-z0-9+\/]+={0,2})$/;
 const nf=n=>(+n||0).toLocaleString("he-IL");
+function refNote(R){
+ if(!R||!CARID.test(R.id||"")||(R.live!==true&&R.live!==false))return "";
+ const facts=[R.price?nf(R.price)+" ₪":"",R.km?nf(R.km)+" ק״מ":"",R.hand?"יד "+esc(R.hand):"",esc(R.city||"")].filter(Boolean).join(" · ");
+ const st=R.live?`המודעה של הסוויפט עדיין באוויר${R.checked?" (נבדק "+esc(R.checked)+")":""}`:`המודעה של הסוויפט כבר לא באתר${R.checked?" (נבדק "+esc(R.checked)+")":""}`;
+ return `<div class="ref-note rv ${R.live?"on":"off"}" style="--d:.5s"><b>${st}</b>${R.live&&facts?`<span>${facts}</span>`:""}${R.live&&R.note?`<span>${esc(R.note)}</span>`:""}${R.live?`<a href="https://www.yad2.co.il/vehicles/item/${R.id}" target="_blank" rel="noopener">למודעה ביד 2, כשיהיה לך זמן להתקשר</a>`:""}</div>`}
 function carsHTML(C){
  const items=(C.items||[]).filter(x=>CARID.test(x.id||""));
  const R=C.ref||{};
  let h=`<section class="slide opener" id="cars"><div class="big disp" aria-hidden="true">רכב</div><div class="in-w"><div class="num rv" data-fx="zoom"><span data-count="${items.length}">0</span></div>
  <h2 class="disp split">${split("רכבים חדשים ביד 2")}</h2>
  <p class="rv" style="--d:.3s">${C.blocked?esc(C.blocked):items.length?(items.length===1?"רכב אחד חדש":items.length+" רכבים חדשים")+` עם ציון ${esc(C.threshold)} ומעלה`:`היום לא עלה ליד 2 רכב חדש ברמת הסוויפט`}</p>
- <span class="cars-ref rv" style="--d:.4s">רף ההשוואה: ${esc(R.name||"סוזוקי סוויפט 2009")} · ציון ${esc(C.threshold)}</span></div></section>`;
+ <span class="cars-ref rv" style="--d:.4s">רף ההשוואה: ${esc(R.name||"סוזוקי סוויפט 2009")} · ציון ${esc(C.threshold)}</span>${refNote(R)}</div></section>`;
  if(items.length){
   h+=`<section class="slide" id="cars-list" data-q="cars"><div class="in-w" style="max-width:1100px"><span class="kick rv">נבדקו ${nf(C.checked)} מודעות שעלו מ־${esc(C.since||"")}</span><div class="cars">`;
   items.forEach((x,i)=>{const url="https://www.yad2.co.il/vehicles/item/"+x.id;
@@ -392,6 +406,7 @@ function carsHTML(C){
    <div class="cb"><div class="top"><div><h3>${esc(x.model)} ${esc(x.year)}</h3><span style="color:var(--mute);font-size:14px">${esc(x.sub||"")}</span></div><div class="sc">${esc(x.score)}<small>ציון</small></div></div>
    <ul class="facts"><li>${nf(x.price)} ₪</li><li>${nf(x.km)} ק״מ</li><li>יד ${esc(x.hand)}</li><li>${esc(x.city)}</li>${x.seller?`<li>${esc(x.seller)}</li>`:""}${x.posted?`<li>עלה ב־${esc(x.posted)}</li>`:""}</ul>
    ${x.why?`<p class="why">${esc(x.why)}</p>`:""}${x.check?`<p class="why"><b>לבדוק:</b> ${esc(x.check)}</p>`:""}
+   <div class="vote cvote" data-car="${esc(x.id)}"><button type="button" data-v="like" aria-pressed="false">👍 מתאים לי</button><button type="button" data-v="dislike" aria-pressed="false">👎 לא בשבילי</button><small aria-live="polite"></small></div>
    <a class="go" href="${url}" target="_blank" rel="noopener noreferrer">למודעה ביד 2</a></div></article>`});
   h+=`</div>${C.note?`<p class="cars-note rv">${esc(C.note)}</p>`:""}</div></section>`;
  }
@@ -408,29 +423,35 @@ function ytBox(v){if(!v||!YTID.test(v.id||""))return"";
  const poster=v.poster===false?"":`<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`;
  return `<div class="yt" data-yt="${v.id}">${poster}<span class="cap"><bdi>${esc(v.title)}</bdi></span><button class="pl" type="button" aria-label="נגן את הסרטון: ${esc(v.title)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div>
  <p class="vmeta"><b><bdi>${esc(v.title)}</bdi></b> · <bdi>${esc(v.channel)}</bdi>${v.who?" ("+esc(v.who)+")":""} · ${+v.minutes||"?"} דק׳${v.year?" · "+esc(v.year):""}${v.lang?" · "+esc(v.lang):""} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">לצפייה ביוטיוב</a></p>`}
+function partBody(P,L){
+ let h="";const ex=(P.explain||[]).map(x=>`<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>`).join(""),svg=cleanSvg(P.svg);
+ if(ex||svg)h+=`<div class="lx${svg&&ex?"":" one"}">${ex?`<div class="panel rv" data-fx="right">${ex}</div>`:""}${svg?`<figure class="lsvg rv" data-fx="zoom">${svg}${P.svg_caption?`<figcaption>${esc(P.svg_caption)}</figcaption>`:""}</figure>`:""}</div>`;
+ const v=P.video;if(v&&YTID.test(v.id||"")){
+  h+=`<div class="rv" data-fx="zoom">${ytBox(v)}</div>${v.why?`<p class="diff rv" style="margin-top:12px">${esc(v.why)}</p>`:""}
+  ${(v.watch_for||[]).length?`<div class="rv"><b>שים לב ל:</b><ul class="wf">${v.watch_for.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}
+  ${P.deep&&YTID.test(P.deep.id||"")?`<details class="note rv" style="max-width:none"><summary><b>להעמקה (לא חובה):</b> ${esc(P.deep.title)}</summary><div style="margin-top:10px">${ytBox(P.deep)}</div></details>`:""}`}
+ const E=P.exercise;if(E&&(E.steps||[]).length)h+=`<div class="panel ex rv" style="margin-top:14px"><ol>${E.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${E.done_when?`<p class="diff" style="margin-top:10px"><b>סיימת כש:</b> ${esc(E.done_when)}</p>`:""}</div>`;
+ const Q=P.quiz||[];if(Q.length)h+=`<div class="qz">${Q.map((q,i)=>`<div class="q rv" data-a="${+q.answer}"><p>${i+1}. ${esc(q.q)}</p>${q.options.map((o,j)=>`<button type="button" data-o="${j}">${esc(o)}</button>`).join("")}<p class="why">${esc(q.why||"")}</p></div>`).join("")}</div>`;
+ return h}
 function learnHTML(L){
- const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]};
+ const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]},PS=L.parts||[];
  const segs=tp.units.map(u=>`<b data-u="${esc(u)}"${u===L.unit?' class="c"':""}></b>`).join("");
+ const mins=PS.map(p=>+p.minutes||0),rng=PS.length?`${Math.min(...mins)}–${Math.max(...mins)}`:"";
  let h=`<section class="slide opener" id="learn"><div class="big disp" aria-hidden="true">AI</div><div class="in-w"><span class="kick rv">${esc(L.name||"התדריך היומי – לימודי AI")}</span>
  <h2 class="disp split" style="font-size:clamp(34px,7vw,82px)">${split(L.title)}</h2>
- <p class="rv" style="--d:.25s">נושא ${+L.topic_no}: ${esc(L.topic)}</p><span class="chip rv" style="--d:.35s">⏱ ${+L.minutes||0} דקות</span>
+ <p class="rv" style="--d:.25s">נושא ${+L.topic_no}: ${esc(L.topic)}</p><span class="chip rv" style="--d:.35s">${PS.length} חלקים קצרים · ${rng} דק׳ כל אחד</span>
+ <p class="rv" style="--d:.38s;color:var(--mute);margin-top:10px">אפשר לעשות חלק אחד כשיש לך כמה דקות. מה שסימנת נשמר, ומחר נמשיך מאיפה שעצרת.</p>
  ${L.repeat?`<p class="note rv">אותה יחידה שוב, הפעם מזווית אחרת.</p>`:""}${L.ask?`<p class="note rv">${esc(L.ask)}</p>`:""}
- <div class="lp rv" style="--d:.4s"><div class="row"><span>יחידה ${+L.unit_no} מתוך ${+L.topic_units} בנושא</span><small id="lpT"></small></div><div class="segs">${segs}</div>
+ <div class="lp rv" style="--d:.4s"><div class="row"><span>חלקים ביחידה ${esc(L.unit)}</span><small id="lpP"></small></div><div class="segs" id="lpPS">${PS.map(p=>`<b data-p="${esc(L.unit)}/${+p.n}"></b>`).join("")}</div>
+ <ol class="plist">${PS.map(p=>`<li><a href="#learn-${+p.n}" data-p="${esc(L.unit)}/${+p.n}"><span>${esc(p.title)}</span><small>${+p.minutes} דק׳</small></a></li>`).join("")}</ol>
+ <div class="row" style="margin-top:8px"><span>יחידה ${+L.unit_no} מתוך ${+L.topic_units} בנושא</span><small id="lpT"></small></div><div class="segs">${segs}</div>
  <div class="row" style="margin-top:8px"><span>כל הרשימה</span><small id="lpA">0 מתוך ${all.length} יחידות</small></div><div class="bar"><i id="lpB"></i></div></div></div></section>`;
- const ex=(L.explain||[]).map(x=>`<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>`).join(""),svg=cleanSvg(L.svg);
- h+=`<section class="slide" id="learn-a" data-q="learn"><div class="in-w"><span class="kick rv">יחידה ${esc(L.unit)} · ההסבר</span>${L.lead?`<p class="tag rv" style="margin:10px 0 18px">${esc(L.lead)}</p>`:""}
- <div class="lx"><div class="panel rv" data-fx="right">${ex}</div>${svg?`<figure class="lsvg rv" data-fx="zoom">${svg}${L.svg_caption?`<figcaption>${esc(L.svg_caption)}</figcaption>`:""}</figure>`:""}</div></div></section>`;
- const v=L.video;if(v&&YTID.test(v.id||"")){
-  h+=`<section class="slide" id="learn-v" data-q="learn"><div class="in-w" style="max-width:900px"><span class="kick rv">יחידה ${esc(L.unit)} · הסרטון</span><h2 class="disp split" style="font-size:clamp(30px,5vw,54px);margin:10px 0 16px">${split("לצפות ולהבין")}</h2>
-  <div class="rv" data-fx="zoom">${ytBox(v)}</div>${v.why?`<p class="diff rv" style="margin-top:12px">${esc(v.why)}</p>`:""}
-  ${(v.watch_for||[]).length?`<div class="rv"><b>שים לב ל:</b><ul class="wf">${v.watch_for.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:""}
-  ${L.deep&&YTID.test(L.deep.id||"")?`<details class="note rv" style="max-width:none"><summary><b>להעמקה (לא חובה):</b> ${esc(L.deep.title)}</summary><div style="margin-top:10px">${ytBox(L.deep)}</div></details>`:""}</div></section>`}
- const E=L.exercise||{},Q=L.quiz||[];
- h+=`<section class="slide" id="learn-p" data-q="learn"><div class="in-w" style="max-width:900px"><span class="kick rv">יחידה ${esc(L.unit)} · תרגול</span>
- ${E.title?`<div class="panel ex rv" style="margin-top:14px"><h3 style="margin:0;color:var(--acc)">תרגיל: ${esc(E.title)}${E.minutes?` <small style="color:var(--mute);font-weight:500">(${+E.minutes} דק׳)</small>`:""}</h3><ol>${(E.steps||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${E.done_when?`<p class="diff" style="margin-top:10px"><b>סיימת כש:</b> ${esc(E.done_when)}</p>`:""}</div>`:""}
- ${Q.length?`<h3 class="rv" style="margin:22px 0 0;font:900 22px Heebo">שאלות בדיקה</h3><div class="qz">${Q.map((q,i)=>`<div class="q rv" data-a="${+q.answer}"><p>${i+1}. ${esc(q.q)}</p>${q.options.map((o,j)=>`<button type="button" data-o="${j}">${esc(o)}</button>`).join("")}<p class="why">${esc(q.why||"")}</p></div>`).join("")}</div>`:""}
- <div style="text-align:center"><button class="fin" id="fin" type="button" aria-pressed="false">סיימתי את היחידה של היום</button><p id="finS" aria-live="polite" style="color:var(--mute);margin:8px 0 0"></p></div>
- ${(L.reading||[]).filter(r=>okUrl(r.url)).length?`<p class="lsrc">מקורות: ${(L.reading||[]).filter(r=>okUrl(r.url)).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>`).join(" · ")}</p>`:""}</div></section>`;
+ PS.forEach((P,i)=>{const last=i===PS.length-1,pid=`${L.unit}/${+P.n}`;
+  h+=`<section class="slide" id="learn-${+P.n}" data-q="learn"><div class="in-w" style="max-width:900px"><span class="kick rv">יחידה ${esc(L.unit)} · חלק ${i+1} מתוך ${PS.length} · ${+P.minutes} דק׳</span>
+  <h2 class="disp split" style="font-size:clamp(28px,4.6vw,50px);margin:10px 0 16px">${split(P.title)}</h2>${i===0&&L.lead?`<p class="tag rv" style="margin:0 0 18px">${esc(L.lead)}</p>`:""}
+  ${partBody(P,L)}
+  <div style="text-align:center"><button class="fin" type="button" data-p="${esc(pid)}" aria-pressed="false">סיימתי את החלק הזה</button><p class="finS" aria-live="polite" style="color:var(--mute);margin:8px 0 0"></p></div>
+  ${last&&(L.reading||[]).filter(r=>okUrl(r.url)).length?`<p class="lsrc">מקורות: ${(L.reading||[]).filter(r=>okUrl(r.url)).map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>`).join(" · ")}</p>`:""}</div></section>`});
  return h}
 function wireLearn(L){
  document.querySelectorAll(".yt .pl").forEach(b=>b.addEventListener("click",()=>{const box=b.closest(".yt"),id=box.dataset.yt;if(!YTID.test(id))return;
@@ -438,18 +459,25 @@ function wireLearn(L){
   box.innerHTML="";box.appendChild(f)}));
  document.querySelectorAll(".qz .q").forEach(q=>q.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(q.classList.contains("done"))return;const a=+q.dataset.a;
   q.querySelectorAll("button").forEach(x=>{if(+x.dataset.o===a)x.classList.add("ok")});if(+b.dataset.o!==a)b.classList.add("no");q.classList.add("done")})));
- const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]},fin=document.getElementById("fin"),fs=document.getElementById("finS");let done=new Set();
+ const all=(L.plan||[]).flatMap(t=>t.units),tp=(L.plan||[]).find(t=>t.n===L.topic_no)||{units:[]},PS=(L.parts||[]).map(p=>`${L.unit}/${+p.n}`);let done=new Set();
+ const unitDone=u=>done.has(u);
  const next=()=>{const i=all.indexOf(L.unit);return all[i+1]||""};
- const paint=()=>{const n=all.filter(u=>done.has(u)).length,tn=tp.units.filter(u=>done.has(u)).length;
+ const paint=()=>{const n=all.filter(unitDone).length,tn=tp.units.filter(unitDone).length,pn=PS.filter(p=>done.has(p)).length;
   document.getElementById("lpA").textContent=`${n} מתוך ${all.length} יחידות`;document.getElementById("lpT").textContent=`${tn} מתוך ${tp.units.length} הושלמו`;
+  document.getElementById("lpP").textContent=unitDone(L.unit)&&pn<PS.length?"היחידה סומנה כגמורה":`${pn} מתוך ${PS.length}`;
   requestAnimationFrame(()=>{document.getElementById("lpB").style.width=(100*n/Math.max(1,all.length)).toFixed(1)+"%"});
-  document.querySelectorAll(".lp .segs b").forEach(b=>b.classList.toggle("d",done.has(b.dataset.u)));
-  const me=done.has(L.unit);fin.setAttribute("aria-pressed",String(me));fin.textContent=me?"✓ סיימת את היחידה":"סיימתי את היחידה של היום";
-  if(me&&!fs.dataset.busy)fs.textContent=next()?`מחר: יחידה ${next()}. לחיצה נוספת מבטלת.`:"סיימת את כל הרשימה!"};
+  document.querySelectorAll(".lp .segs b[data-u]").forEach(b=>b.classList.toggle("d",unitDone(b.dataset.u)));
+  const nx=PS.find(p=>!done.has(p));
+  document.querySelectorAll("#lpPS b,.plist a").forEach(b=>{b.classList.toggle("d",done.has(b.dataset.p));b.classList.toggle("c",b.dataset.p===nx)});
+  document.querySelectorAll(".fin[data-p]").forEach(f=>{const me=done.has(f.dataset.p),s=f.nextElementSibling;f.setAttribute("aria-pressed",String(me));f.textContent=me?"✓ סיימת את החלק":"סיימתי את החלק הזה";
+   if(s.dataset.busy)return;s.textContent=!me?"":unitDone(L.unit)?(next()?`סיימת את כל היחידה! מחר: יחידה ${next()}.`:"סיימת את כל הרשימה!"):`נשארו ${PS.length-PS.filter(p=>done.has(p)).length} חלקים. לחיצה נוספת מבטלת.`})};
  (async()=>{try{const r=await fetch(SB+"news_learn?select=unit,done",{headers:H});if(r.ok)(await r.json()).forEach(x=>{if(x.done)done.add(x.unit)})}catch(e){}paint()})();
- fin.addEventListener("click",async()=>{const nv=!done.has(L.unit);fs.dataset.busy=1;fs.textContent="שומר…";
-  try{const r=await fetch(SB+"news_learn?on_conflict=unit",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({unit:L.unit,done:nv,edition:D.edition,at:new Date().toISOString()})});
-   if(!r.ok)throw 0;nv?done.add(L.unit):done.delete(L.unit);delete fs.dataset.busy;fs.textContent=nv?"":"ביטלתי. היחידה תחכה לך.";paint()}catch(e){delete fs.dataset.busy;fs.textContent="לא הצלחתי לשמור. נסה שוב."}});
+ const save=rows=>fetch(SB+"news_learn?on_conflict=unit",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(rows)});
+ document.querySelectorAll(".fin[data-p]").forEach(fin=>fin.addEventListener("click",async()=>{const pid=fin.dataset.p,s=fin.nextElementSibling,nv=!done.has(pid),at=new Date().toISOString();s.dataset.busy=1;s.textContent="שומר…";
+  const after=new Set(done);nv?after.add(pid):after.delete(pid);const whole=PS.every(p=>after.has(p));
+  const rows=[{unit:pid,done:nv,edition:D.edition,at}];if(whole!==done.has(L.unit)&&(whole||!nv))rows.push({unit:L.unit,done:whole,edition:D.edition,at});
+  try{const r=await save(rows);if(!r.ok)throw 0;rows.forEach(x=>x.done?done.add(x.unit):done.delete(x.unit));delete s.dataset.busy;paint();if(!nv)s.textContent="ביטלתי. החלק יחכה לך."}
+  catch(e){delete s.dataset.busy;s.textContent="לא הצלחתי לשמור. נסה שוב."}}));
 }
 /* ---------- weather ---------- */
 function hours(list){
@@ -495,7 +523,8 @@ function prog(){
 
 /* ---------- votes (Supabase) ---------- */
 function wire(){
- document.querySelectorAll(".vote button").forEach(b=>b.addEventListener("click",async()=>{
+ wireCars();
+ document.querySelectorAll(".vote:not([data-car]) button").forEach(b=>b.addEventListener("click",async()=>{
   const box=b.closest(".vote"),id=box.dataset.id,x=byId[id],v=b.dataset.v;const prev=votes[id]||"none";const nv=prev===v?"none":v;
   setVote(box,nv);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");const sm=box.querySelector("small");sm.textContent="שומר…";
   try{const r=await fetch(SB+"news_votes?on_conflict=id",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:(D.edition+"-"+id).slice(0,40),edition:D.edition,story:id,topic:x.t,headline:String(x.h).slice(0,300),vote:nv,at:new Date().toISOString()})});
@@ -503,10 +532,24 @@ function wire(){
   catch(e){setVote(box,prev);sm.textContent="לא נשמר, נסה שוב"}
  }));
 }
+const carVotes={};
+function carLine(x){return [x.model,x.year,x.sub,(x.price?nf(x.price)+" ₪":""),(x.km?nf(x.km)+" ק״מ":""),(x.hand?"יד "+x.hand:""),x.city,x.seller].filter(Boolean).join(" · ").slice(0,300)}
+function wireCars(){
+ const items=(D.cars&&D.cars.items)||[];
+ document.querySelectorAll(".vote[data-car] button").forEach(b=>b.addEventListener("click",async()=>{
+  const box=b.closest(".vote"),cid=box.dataset.car,x=items.find(i=>i.id===cid);if(!x)return;const v=b.dataset.v,prev=carVotes[cid]||"none",nv=prev===v?"none":v;
+  setVote(box,nv);const sm=box.querySelector("small");sm.textContent="שומר…";
+  try{const r=await fetch(SB+"news_votes?on_conflict=id",{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:"car-"+cid,edition:D.edition,story:"car-"+cid,topic:"car",headline:carLine(x),vote:nv,at:new Date().toISOString()})});
+   if(!r.ok)throw 0;carVotes[cid]=nv;sm.textContent=nv==="none"?"בוטל":"נשמר. ככה אלמד מה מתאים לך"}
+  catch(e){setVote(box,prev);sm.textContent="לא נשמר, נסה שוב"}
+ }));
+}
 function setVote(box,v){box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
 let all=[];
 async function loadVotes(){
  try{const r=await fetch(SB+"news_votes?select=id,edition,story,topic,vote&order=at.desc&limit=2000",{headers:H});if(!r.ok)throw 0;all=await r.json();
+  all.filter(x=>x.topic==="car").forEach(x=>{const cid=x.story.slice(4);carVotes[cid]=x.vote;const b=document.querySelector(`.vote[data-car="${CSS.escape(cid)}"]`);if(b)setVote(b,x.vote)});
+  all=all.filter(x=>x.topic!=="car");
   all.filter(x=>x.edition===D.edition).forEach(x=>{votes[x.story]=x.vote;const b=document.querySelector(`.vote[data-id="${CSS.escape(x.story)}"]`);if(b)setVote(b,x.vote)});tally()}
  catch(e){document.getElementById("tnote").textContent="לא הצלחתי לטעון את הסימונים כרגע."}
 }

@@ -1,6 +1,6 @@
 {
  "name": "התדריך היומי – לימודי AI",
- "rule": "Order is fixed. One unit per day, 30-60 minutes. Move on only after the unit is marked done in news_learn.",
+ "rule": "Order is fixed. One unit per day, split into 3-8 short parts of 5-15 minutes each (his words 16/12: shorten to a quarter hour or even 5 minutes). Move on only after the unit, or all its parts, is marked done in news_learn.",
  "topics": [
   {"n":1,"name":"אבטחת AI ו-Prompt Injection","why":"דחוף: בבוט ה-WhatsApp יש מצב בעלים עם כלים שקורא הודעות מזרים","units":[
    {"id":"1.1","title":"מה זה Prompt Injection: כשנתונים הופכים להוראות","min":40,"goal":"להבין שהמודל רואה רצף טקסט אחד; ישיר מול עקיף; למה זה מסוכן בבוט עם כלים","exercise":"למפות את הכלים ואת מקורות הטקסט הזר בבוט"},

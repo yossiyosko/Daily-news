@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Merge one learning unit into edition.json as the "learn" block.
 Usage: add_learn.py <edition.json> <unit.json> <curriculum.json>
-The unit file holds the day's content (explain, svg, video, exercise, quiz, reading).
-Titles, minutes and the plan come from the curriculum, so the page can draw progress.
+The unit file holds the day's content split into short parts (5-15 minutes each):
+parts = [{n, title, minutes, explain?, svg?, svg_caption?, video?, deep?, exercise?, quiz?}].
+Each part gets its own "done" button on the page. Titles and the plan come from the curriculum.
 """
 import json, re, sys
 ed_p, unit_p, cur_p = sys.argv[1:4]
@@ -17,24 +18,33 @@ for t in cur["topics"]:
             meta, topic, idx = x, t, i
 if not meta:
     sys.exit(f"unit {uid} not in curriculum")
-v = u.get("video") or {}
-if v and not re.fullmatch(r"[A-Za-z0-9_-]{11}", v.get("id", "")):
-    sys.exit("bad video id")
-for d in [u.get("deep")]:
-    if d and not re.fullmatch(r"[A-Za-z0-9_-]{11}", d.get("id", "")):
-        sys.exit("bad deep video id")
-svg = u.get("svg", "")
-if re.search(r"<script|on\w+\s*=|javascript:|<foreignObject", svg, re.I):
-    sys.exit("unsafe svg")
-qs = u.get("quiz", [])
-if not 2 <= len(qs) <= 3 or any(not 0 <= q["answer"] < len(q["options"]) for q in qs):
-    sys.exit("quiz must have 2-3 questions with a valid answer index")
+parts = u.get("parts") or []
+if not 3 <= len(parts) <= 8:
+    sys.exit("a unit needs 3-8 parts")
+for k, p in enumerate(parts, 1):
+    p["n"] = k
+    m = p.get("minutes")
+    if not isinstance(m, (int, float)) or not 5 <= m <= 15:
+        sys.exit(f"part {k}: minutes must be 5-15")
+    if not p.get("title"):
+        sys.exit(f"part {k}: missing title")
+    if not any(p.get(f) for f in ["explain", "svg", "video", "exercise", "quiz"]):
+        sys.exit(f"part {k}: empty")
+    for f in ["video", "deep"]:
+        v = p.get(f)
+        if v and not re.fullmatch(r"[A-Za-z0-9_-]{11}", v.get("id", "")):
+            sys.exit(f"part {k}: bad {f} id")
+    if re.search(r"<script|on\w+\s*=|javascript:|<foreignObject", p.get("svg") or "", re.I):
+        sys.exit(f"part {k}: unsafe svg")
+    q = p.get("quiz") or []
+    if q and (len(q) > 3 or any(not 0 <= x["answer"] < len(x["options"]) for x in q)):
+        sys.exit(f"part {k}: quiz must have 1-3 questions with a valid answer index")
 ed["learn"] = {
     "name": cur["name"],
-    "unit": uid, "title": meta["title"], "minutes": meta["min"],
+    "unit": uid, "title": meta["title"], "minutes": sum(p["minutes"] for p in parts),
     "topic_no": topic["n"], "topic": topic["name"], "unit_no": idx + 1, "topic_units": len(topic["units"]),
     "plan": [{"n": t["n"], "name": t["name"], "units": [x["id"] for x in t["units"]]} for t in cur["topics"]],
-    **{k: u.get(k) for k in ["repeat", "lead", "ask", "explain", "svg", "svg_caption", "video", "deep", "exercise", "quiz", "reading"]},
+    **{k: u.get(k) for k in ["repeat", "lead", "ask", "reading", "parts"]},
 }
 json.dump(ed, open(ed_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("learn block added:", uid, meta["title"])
+print("learn block added:", uid, meta["title"], len(parts), "parts")
