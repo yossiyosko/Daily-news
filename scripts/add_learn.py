@@ -37,7 +37,7 @@ for k, p in enumerate(parts, 1):
         if v:
             pts = (v.get("summary") or {}).get("points") or []
             if not pts:
-                print(f"WARNING part {k}: {f} has no Hebrew summary yet; add one from its transcript, or say in the report that it is missing")
+                print(f"WARNING part {k}: {f} has no Hebrew summary yet; add one from its transcript, or from its title, description and the publisher's pages with a basis line that says so")
             elif not 4 <= len(pts) <= 12 or any(not (x.get("h") or x.get("p")) or len(x.get("p", "")) > 500 for x in pts):
                 sys.exit(f"part {k}: {f} summary must have 4-12 points, each with h or p (p up to 500 chars)")
     if re.search(r"<script|on\w+\s*=|javascript:|<foreignObject", p.get("svg") or "", re.I):
