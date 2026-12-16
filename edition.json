@@ -1,6 +1,6 @@
 {
  "edition": "2026-12-16",
- "header": "מהדורת יום רביעי, 16 בדצמבר 2026 · נכון לבוקר",
+ "header": "מהדורת יום רביעי, 16 בדצמבר 2026 · מעודכן לצהריים",
  "theme": {
   "title": "חורף בהרים",
   "hebdate": "ו׳ בטבת תשפ״ז",
@@ -93,69 +93,24 @@
  },
  "stories": [
   {
-   "id": "p1",
+   "id": "n1",
    "t": "politics",
-   "h": "ממשלת איזנקוט בשבוע הראשון: הימין יוצא לרחובות, נתניהו: “רק התחלנו”",
-   "p": "הכנסת אישרה ביום חמישי (11.12) את ממשלת גדי איזנקוט, ונתניהו עבר לאופוזיציה. במוצאי שבת הפגינו אלפים בצומת קפלן בתל אביב נגד הממשלה, וחלקם חסמו את איילון כחמש שעות עד שהמשטרה פיזרה אותם במכת״זים, פרשים ורימוני הלם. לפי ynet נעצרו 30 ונפצעו חמישה שוטרים. ביום שלישי התכנס לראשונה הקבינט המדיני-ביטחוני החדש, ואיזנקוט צפוי להיפגש עם טראמפ בארה״ב בשבוע הבא. בלילה שבין שלישי לרביעי הפגינו מתנגדי הממשלה גם בכניסה לירושלים, ליד גשר המיתרים. המשטרה הפעילה מכת״זית ועצרה שלושה, ולפי ynet מפגינים תקפו נהגים ערבים בשדרות בגין.",
-   "d": "ערוץ 14 מדבר על “עשרות אלפים” נגד “ממשלת ההונאה”, מדגיש שהממשלה עברה 58–50 בלי רוב של חברי כנסת יהודים, וטוען שהמשטרה אוכפת רק על הימין. ynet ואל-ג׳זירה (קטאר) מדגישים את האלימות: קריאות “מוות לערבים”, תקיפת עיתונאים ונהג ערבי, ולפי אל-ג׳זירה גם התקהלות מול ביתו של מנסור עבאס ויותר מ-40 עצורים בסוף השבוע. i24NEWS מביא את נתניהו שאמר שהמאבק יהיה “נחוש, אבל בלי אלימות”.",
+   "h": "היועצת המשפטית לכנסת: אם התקציב לא יעבור עד 9 במאי, הולכים לבחירות",
+   "p": "היועצת המשפטית לכנסת, שגית אפיק, שלחה ביום רביעי מכתב לחברי הכנסת עם לוח הזמנים לתקציב המדינה של 2027. ממשלת איזנקוט צריכה להגיש את הצעת התקציב עד 6 במרץ 2027 ולהעביר אותה עד 9 במאי. אם זה לא יקרה, הכנסת תתפזר מעצמה ב-10 במאי וייערכו בחירות. עד שיאושר תקציב חדש המדינה פועלת בתקציב המשכי: בכל חודש מותר להוציא חלק אחד משנים-עשר מתקציב השנה הקודמת.",
+   "d": "מקור אחד שקראתי (ערוץ 7 באנגלית), שמבוסס על המכתב של היועצת. לממשלת מיעוט שנשענת על 58 תומכים, העברת תקציב היא המבחן הראשון שלה.",
    "s": [
     [
-     "ערוץ 14",
-     "https://www.c14.co.il/article/1838917"
-    ],
-    [
-     "ynet",
-     "https://www.ynet.co.il/news/article/hkmoc11sexg"
-    ],
-    [
-     "i24NEWS",
-     "https://www.i24news.tv/en/news/israel/politics/artc-we-are-just-getting-started-netanyahu-declares-after-major-right-wing-protests-in-tel-aviv"
-    ],
-    [
      "ערוץ 7 (באנגלית)",
-     "https://www.israelnationalnews.com/news/438401"
-    ],
-    [
-     "Al Jazeera",
-     "https://www.aljazeera.com/news/2026/12/15/netanyahu-mobilises-supporters-against-israels-new-eisenkot"
-    ],
-    [
-     "Times of Israel",
-     "https://www.timesofisrael.com/liveblog-december-15-2026/"
-    ],
-    [
-     "Times of Israel (16.12)",
-     "https://www.timesofisrael.com/liveblog-december-16-2026/"
+     "https://israelnationalnews.com/news/438815"
     ]
    ],
    "img": [
     {
-     "u": "https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/12/12/HyigxSixXl/HyigxSixXl_0_0_850_479_0_large.jpg",
-     "by": "REUTERS/Gal Treister",
-     "from": "ynet",
-     "link": "https://www.ynet.co.il/news/article/hkmoc11sexg",
-     "alt": "מפגינים בתל אביב"
-    },
-    {
-     "u": "https://www.aljazeera.com/wp-content/uploads/2026/12/wide-1212-israel-protests-1797130218.png?resize=1920%2C1080&quality=80",
-     "by": "Reuters",
-     "from": "Al Jazeera",
-     "link": "https://www.aljazeera.com/news/2026/12/15/netanyahu-mobilises-supporters-against-israels-new-eisenkot",
-     "alt": "מכת״זית בתל אביב"
-    },
-    {
-     "u": "https://www.c14.co.il/wp-content/uploads/2026/12/%D7%A9%D7%9C%D7%95%D7%9E%D7%99%D7%97%D7%99-%D7%A2%D7%99%D7%A6%D7%95%D7%91%D7%99%D7%9D-2-87-1-1200x630.jpg",
-     "by": "",
-     "from": "ערוץ 14",
-     "link": "https://www.c14.co.il/article/1838917",
-     "alt": ""
-    },
-    {
-     "u": "https://cdn.i24news.tv/uploads/45/c4/c3/12/21/5b/4b/a9/2f/21/34/ae/d8/00/b9/03/45c4c312215b4ba92f2134aed800b903.png",
-     "by": "",
-     "from": "i24NEWS",
-     "link": "https://www.i24news.tv/en/news/israel/politics/artc-we-are-just-getting-started-netanyahu-declares-after-major-right-wing-protests-in-tel-aviv",
-     "alt": "טראמפ ואיזנקוט"
+     "u": "https://2.a7.org/files/pictures/000/1231919.jpg",
+     "by": "הכנסת",
+     "from": "ערוץ 7",
+     "link": "https://israelnationalnews.com/news/438815",
+     "alt": "גדי איזנקוט"
     }
    ]
   },
@@ -201,400 +156,218 @@
    ]
   },
   {
-   "id": "p2",
+   "id": "n2",
    "t": "politics",
-   "h": "הרב יצחק יוסף: ש״ס לא תיכנס לממשלת איזנקוט",
-   "p": "הראשון לציון לשעבר, הרב יצחק יוסף, המנהיג הרוחני של ש״ס, אמר בשיעורו השבועי שהתנועה לא תצטרף לממשלה שנשענת על יהודים רפורמים ועל “תומכי טרור”. זה קרה אחרי דיווחים מאותו יום שהוא לחץ על אריה דרעי להצטרף, ולפי הדיווחים דרעי סירב והתחייב להמשיך בברית עם נתניהו. ביולי עוד הביע הרב יוסף פתיחות לשותפות עם איזנקוט.",
-   "d": "את דברי הרב קראתי בטיימס אוף ישראל, שמצטט את התקשורת בעברית. לפי ערוץ 14, דגל התורה דווקא נמנית על מי שהממשלה נשענת עליהם.",
+   "h": "מועצת השלום: נתניהו כבר הסכים לתוכנית שלנו לעזה",
+   "p": "הליכוד האשים את ממשלת איזנקוט ש״היא נכנעת״ ללחץ בינלאומי, ורמז שאיזנקוט אישר לאמן אלפי שוטרים פלסטינים לעזה. לשכת ראש הממשלה הכחישה ואמרה שהנושא עוד לא נדון. מועצת השלום, הגוף הבינלאומי שמנהל את שיקום עזה, הגיבה שישראל הסכימה לתוכנית 20 הנקודות שלה עוד בתקופת נתניהו, והוסיפה שאין לה כוונה להתערב בוויכוח הפוליטי בישראל.",
+   "d": "מקור אחד שקראתי (הבלוג החי של טיימס אוף ישראל). הצדדים חלוקים בשאלה מי התחייב למה, וזה יחזור כשהממשלה תדון בכוח השיטור בעזה.",
    "s": [
     [
      "Times of Israel",
-     "https://www.timesofisrael.com/liveblog_entry/shas-spiritual-leader-who-had-reportedly-pushed-for-joining-government-now-rules-this-out/"
-    ],
-    [
-     "ערוץ 14",
-     "https://www.c14.co.il/article/1838917"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://static-cdn.toi-media.com/www/uploads/2026/11/F261024CG12.jpg",
-     "by": "Chaim Goldberg/Flash90",
-     "from": "Times of Israel",
-     "link": "https://www.timesofisrael.com/liveblog_entry/shas-spiritual-leader-who-had-reportedly-pushed-for-joining-government-now-rules-this-out/",
-     "alt": "הרב יצחק יוסף בשיעורו"
-    }
-   ]
-  },
-  {
-   "id": "p3",
-   "t": "politics",
-   "h": "איראן: “התחלנו לשבור את המצור האמריקני”",
-   "p": "מוחסן רזאי, מזכיר המועצה העליונה לביטחון לאומי של איראן, אמר בטלוויזיה הממלכתית ביום שני שהכוחות קיבלו “פקודה ראשונה” לשבור את המצור הימי של ארה״ב על נמלי איראן, ושספינות מלחמה אמריקניות שיעברו מרחק מסוים יותקפו. הוא איים לפגוע בבסיסים של ארה״ב או ישראל “בכל מקום” אם יותקפו, ואמר שעוד לא ענה למכתב של סגן הנשיא ונס על חידוש המגעים. לפי פיקוד המרכז האמריקני, מאז שהמצור חודש ב-14 ביולי הוסטו 170 ספינות סוחר, ויותר מ-4,500 עברו במצר הורמוז בליווי אמריקני.",
-   "d": "רזאי לא פירט מה המרחק ומה כבר נעשה בפועל. IranWire, אתר של גולים איראנים, מדגיש שאין אימות לטענות. יורוניוז מביא לצדן את נתוני הצבא האמריקני ואת טראמפ שאמר שלאיראן “לא יהיה נשק גרעיני”.",
-   "s": [
-    [
-     "Euronews",
-     "https://www.euronews.com/2026/12/15/iran-threatens-us-warships-as-it-says-blockade-breaking-has-begun"
-    ],
-    [
-     "IranWire",
-     "https://iranwire.com/en/news/161599-rezaei-iran-has-begun-to-break-us-naval-blockade/"
-    ],
-    [
-     "Times of Israel",
-     "https://www.timesofisrael.com/liveblog-december-15-2026/"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://images.euronews.com/articles/stories/10/03/44/78/1200x675_cmsv2_65007b4d-aeb2-5acf-81f1-a6a32e40779d-10034478.jpg",
-     "by": "תקשורת איראנית",
-     "from": "Euronews",
-     "link": "https://www.euronews.com/2026/12/15/iran-threatens-us-warships-as-it-says-blockade-breaking-has-begun",
-     "alt": "מוחסן רזאי"
-    },
-    {
-     "u": "https://static.prod.iranwire.com/_versions_jpeg/articleslide/%D9%85%D8%AD%D8%B3%D9%86-%D8%B1%D8%B6%D8%A7%DB%8C%DB%8C_fkvt__v1024x512__box_0%2C0%2C1488%2C782.jpeg",
-     "by": "",
-     "from": "IranWire",
-     "link": "https://iranwire.com/en/news/161599-rezaei-iran-has-begun-to-break-us-naval-blockade/",
-     "alt": "מוחסן רזאי"
-    }
-   ]
-  },
-  {
-   "id": "p4",
-   "t": "politics",
-   "h": "פסגת G20 במיאמי: טראמפ וסי נפגשים, אירופה תוקפת את פוטין",
-   "p": "פסגת קבוצת ה-20 נערכה ב-14 וב-15 בדצמבר באתר הגולף של טראמפ בדורל שבמיאמי. טראמפ דחף לייצור אנרגיה ולבינה מלאכותית והשאיר בצד את נושא האקלים. פוטין השתתף בשיחת וידאו, אמר שהוא פתוח להסדר וטען שזו לא פלישה, ומנהיגי אירופה תקפו אותו; טראמפ הודיע על הפסקת אש זמנית באוקראינה בימים הקרובים. זלנסקי לא הוזמן, וגם דרום אפריקה לא. הפסגה מסתיימת בארוחה של טראמפ עם נשיא סין סי ג׳ינפינג, פגישתם הרביעית השנה, וצפויה הארכה של הפסקת האש במלחמת המכסים, שפגה ב-10 בינואר.",
-   "d": "גלובל טיימס הסיני (שופר של המשטר) מציג את הפגישות כ“יציבות אסטרטגית” ומבליט שיתוף פעולה בבינה מלאכותית. SCMP מהונג קונג מציין שטראמפ התחמק משאלה אם סי באמת הסכים להאריך את ההסכם. אל-ג׳זירה מביאה מומחים שמדברים על “פיצול העולם”, ודה נשיונל מאבו דאבי מתארת את הביקורת על השיחה החמה של ונס ורוביו עם שר החוץ הרוסי לברוב.",
-   "s": [
-    [
-     "The National (איחוד האמירויות)",
-     "https://www.thenationalnews.com/news/us/2026/12/15/trump-xi-g20-miami/"
-    ],
-    [
-     "Al Jazeera",
-     "https://aljazeera.com/economy/2026/12/13/trump-sets-a-back-to-basics-approach-for-g20-summit"
-    ],
-    [
-     "Global Times (סין)",
-     "https://www.globaltimes.cn/page/202612/1376172.shtml"
-    ],
-    [
-     "SCMP (הונג קונג)",
-     "https://scmp.com/news/us/article/3377911/xi-jinping-lands-miami-g20-fourth-trump-meeting-takes-centre-stage"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://www.thenationalnews.com/resizer/v2/LOA4ZWRNWQDK4MX6IFUIY7XA7I.jpg?auth=8e3bcd04d039412efaf00782c544282f12c6921abfaaff43f78aaf48e4f31773&smart=true&width=1200&height=630",
-     "by": "AFP",
-     "from": "The National",
-     "link": "https://www.thenationalnews.com/news/us/2026/12/15/trump-xi-g20-miami/",
-     "alt": "טראמפ וסי לוחצים ידיים"
-    },
-    {
-     "u": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/14/c865941a-5722-4789-9a59-7490c63b6ec0_d3141708.jpg?itok=848pox0M&v=1797193941",
-     "by": "X/@SpoxCHN_MaoNing",
-     "from": "SCMP",
-     "link": "https://scmp.com/news/us/article/3377911/xi-jinping-lands-miami-g20-fourth-trump-meeting-takes-centre-stage",
-     "alt": ""
-    },
-    {
-     "u": "https://www.globaltimes.cn/Portals/0/attachment/2026/2026-12-13/b91c767b-bc0e-4178-8a2e-83dfcf54b98c.jpeg",
-     "by": "",
-     "from": "Global Times",
-     "link": "https://www.globaltimes.cn/page/202612/1376172.shtml",
-     "alt": ""
-    }
-   ]
-  },
-  {
-   "id": "p5",
-   "t": "politics",
-   "h": "אחרי חודשים של נתק: האיחוד האירופי וישראל מתחילים להתקרב",
-   "p": "שר החוץ החדש יאיר לפיד קיבל שיחה מראש מדיניות החוץ של האיחוד, קאיה קאלאס, שקודמו גדעון סער ניתק איתה קשר לפני כחצי שנה, והיא צפויה לבקר בישראל השבוע. איזנקוט שוחח עם נשיאת הנציבות על הסרת הסנקציות שהוצעו נגד ישראל, ולפי השבועון היהודי-גרמני יודישה אלגמיינה כבר אין להן רוב בין 27 המדינות. לפיד גם החליט לפתוח מחדש את השגרירות בדבלין.",
-   "d": "יודישה אלגמיינה (גרמנית) אופטימי בזהירות ומזכיר שהנזק של השנים האחרונות לא ייעלם מעצמו. i24NEWS מביא את ביקורת הליכוד על פתיחת השגרירות באירלנד ועל ההחלפות בצמרת.",
-   "s": [
-    [
-     "Jüdische Allgemeine (גרמניה)",
-     "https://www.juedische-allgemeine.de/israel/kommt-wieder-licht-in-die-beziehungen-zwischen-israel-und-der-eu/"
-    ],
-    [
-     "i24NEWS",
-     "https://www.i24news.tv/en/news/israel/politics/artc-we-are-just-getting-started-netanyahu-declares-after-major-right-wing-protests-in-tel-aviv"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://cdn.i24news.tv/uploads/45/c4/c3/12/21/5b/4b/a9/2f/21/34/ae/d8/00/b9/03/45c4c312215b4ba92f2134aed800b903.png",
-     "by": "",
-     "from": "i24NEWS",
-     "link": "https://www.i24news.tv/en/news/israel/politics/artc-we-are-just-getting-started-netanyahu-declares-after-major-right-wing-protests-in-tel-aviv",
-     "alt": "טראמפ ואיזנקוט"
-    }
-   ]
-  },
-  {
-   "id": "a1",
-   "t": "ai",
-   "h": "OpenAI משיקה את Skydive: ‏ChatGPT מפעיל את המק בזמן אמת",
-   "p": "OpenAI השיקה ב-14 בדצמבר את Skydive, ממשק באפליקציית ChatGPT למק שרואה את המסך ומפעיל את המחשב לפי הוראות בכתב או בקול, כשהמשתמש צופה ויכול לעצור או לתקן. לפי החברה הוא מהיר פי 10 ויותר מכלי השליטה במחשב הקודמים שלה: במבחן OSWorld 2.1 משימות לקחו כ-2 דקות במקום 11. בשלב ראשון הוא זמין למנויי Pro מחוץ לאיחוד האירופי, בריטניה ושווייץ, ולמנויי Business Premium; Windows יגיע בהמשך.",
-   "d": "נתוני המהירות הם של OpenAI עצמה, ושני המקורות נשענים על ההודעה שלה.",
-   "s": [
-    [
-     "OpenAI",
-     "https://openai.com/index/meet-skydive/"
-    ],
-    [
-     "The Neuron",
-     "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://images.ctfassets.net/kftzwdyauwt9/6y5aYY5EyCijGgcWMLBTyH/741474c664d176a852c575a1244b08ef/meet-skydive-open-graph.png?w=1600&h=900&fit=fill",
-     "by": "",
-     "from": "OpenAI",
-     "link": "https://openai.com/index/meet-skydive/",
-     "alt": "Skydive"
-    }
-   ]
-  },
-  {
-   "id": "a2",
-   "t": "ai",
-   "h": "גוגל משיקה סוכן Gemini שעובד ברקע ושולח תדריך בוקר",
-   "p": "בלשונית חדשה באפליקציית Gemini יש עכשיו סוכן שמנהל משימות ברקע, מתחבר לג׳ימייל, ליומן, לדרייב ולתמונות לפי מה שהמשתמש מאשר, ושולח כל בוקר תדריך עם סדרי עדיפויות והתנגשויות ביומן. צעדים רגישים כמו שליחת הודעה או קנייה דורשים אישור מפורש. בהתחלה בארה״ב, קנדה, אוסטרליה ודרום קוריאה. במקביל יצא Gemini 4 Live, מצב קול ווידאו ביותר מ-70 שפות.",
-   "d": "The Decoder הגרמני מפרט איך המשימות רצות במחשבים וירטואליים מבודדים בענן של גוגל; The Neuron מציין שבהתחלה זה חינם למשתמשים זכאים.",
-   "s": [
-    [
-     "The Decoder",
-     "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/"
-    ],
-    [
-     "The Neuron",
-     "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://the-decoder.com/wp-content/uploads/2026/12/google_gemini_agent.png",
-     "by": "",
-     "from": "The Decoder",
-     "link": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/",
-     "alt": "סוכן Gemini"
-    }
-   ]
-  },
-  {
-   "id": "a3",
-   "t": "ai",
-   "h": "בריטניה מחייבת את מטא לפתוח את ווטסאפ לסוכני AI מתחרים",
-   "p": "רשות התחרות הבריטית (CMA) הורתה ב-14 בדצמבר למטא לאפשר לעוזרים ולסוכנים של חברות AI אחרות לשלוח הודעות למשתמשי ווטסאפ עם מספרים בריטיים, באותם תנאים כמו לשאר העסקים. לפי הרשות, מטא השיקה את הסוכן שלה Muse בבריטניה ב-23 בנובמבר, הבליטה אותו בווטסאפ והגבילה סוכנים מתחרים. זה צו זמני בזמן החקירה ולא קביעה שמטא הפרה את החוק, אבל הפרה שלו עלולה לעלות עד 5% מהמחזור העולמי.",
-   "d": "מטא טוענת שאין צורך בהתערבות, כי אנשים מגיעים לעוזרי AI דרך הרבה אפליקציות ואתרים, וווטסאפ אינו ערוץ הכרחי.",
-   "s": [
-    [
-     "TechRepublic",
-     "https://www.techrepublic.com/article/news-uk-cma-meta-whatsapp-rival-ai-agents-emea/"
-    ],
-    [
-     "The Neuron",
-     "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://assets.techrepublic.com/uploads/2026/12/mourizal-zativa-bNBl5cHclMA-unsplash.jpg?f=jpeg",
-     "by": "Mourizal Zativa/Unsplash",
-     "from": "TechRepublic",
-     "link": "https://www.techrepublic.com/article/news-uk-cma-meta-whatsapp-rival-ai-agents-emea/",
-     "alt": "סמל ווטסאפ"
-    }
-   ]
-  },
-  {
-   "id": "a4",
-   "t": "ai",
-   "h": "DeepSeek הסינית משחררת מודל פתוח שמפעיל את המחשב",
-   "p": "DeepSeek שחררה את V4.1-Flash-1214 במשקלים פתוחים ברישיון MIT: 763 מיליארד פרמטרים והקשר של מיליון טוקנים. החידוש המרכזי הוא הפעלה של כמה כלים במקביל, שמאיצה סוכנים. החברה מדווחת על קפיצה במבחני שליטה במחשב ובקוד, והמחיר נשאר נמוך מאוד: 0.15 דולר למיליון טוקנים של קלט בשעות השפל. לפי VentureBeat המודל אומן גם על שבבי Ascend של וואווי, לצד שבבי Nvidia.",
-   "d": "התוצאות דווחו על ידי החברה. VentureBeat מציין שהמודל עדיין מאחורי המודלים הסגורים בהסקה מדעית, ושצריך כמה כרטיסים חזקים כדי להריץ אותו בבית.",
-   "s": [
-    [
-     "VentureBeat",
-     "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control"
-    ],
-    [
-     "The Neuron",
-     "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://images.ctfassets.net/jdtwqhzvc2n1/3nw0StFO5PwgCWrGaCTXjj/6390adaa4ff6907964c6975358c71436/Code-Sprayed_Whale_in_the_Storm.png?w=800&q=75",
-     "by": "איור שנוצר ב-AI",
-     "from": "VentureBeat",
-     "link": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control",
-     "alt": "איור לווייתן"
-    }
-   ]
-  },
-  {
-   "id": "t1",
-   "t": "tech",
-   "h": "אפל מביאה את Apple Intelligence לסין, עם המודל של עליבאבא",
-   "p": "עם עדכון iOS 27.3 הגיעו לראשונה תכונות Apple Intelligence לסין, אחרי אישור הרגולטור, וברקע עובד המודל Qwen של עליבאבא: תרגום חי בשיחות, כלי כתיבה, סיכומי מיילים והתראות, חיפוש בתמונות, וסירי שמעבירה שאלות מורכבות ל-Qwen. Siri AI החדשה לא כלולה. התכונות עובדות באייפון 15 Pro ואילך ובמחשבים ובאייפדים עם שבבי M.",
-   "d": "MacRumors מפרט את כל הרשימה; The Neuron מצרף לזה גם הרחבה של Siri AI באפליקציות בארה״ב.",
-   "s": [
-    [
-     "MacRumors",
-     "https://www.macrumors.com/2026/12/14/apple-intelligence-china-ios-27-3-2/"
-    ],
-    [
-     "The Neuron",
-     "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+     "https://www.timesofisrael.com/liveblog-december-16-2026/"
     ]
    ],
    "img": []
   },
   {
-   "id": "t2",
-   "t": "tech",
-   "h": "Kling הסינית: סרטון AI של 45 שניות בהרצה אחת",
-   "p": "קוואישו הסינית השיקה את Kling 4.5 Preview, שמייצר סרטון של 3 עד 45 שניות בהרצה אחת מטקסט או מתמונה, עם דיאלוג בכמה שפות וסנכרון שפתיים. מצב טיוטה זול ב-480p נותן לבדוק רעיון לפני הפקה ב-1080p. לפי החברה יש לה יותר מ-100 מיליון משתמשים ו-50 אלף לקוחות עסקיים.",
-   "d": "מקור סיני אחד (TechNode) שמסתמך על החברה, ו-The Neuron שמסכם אותו.",
+   "id": "n3",
+   "t": "politics",
+   "h": "בפריז נפגשת היום הקואליציה שבונה לאוקראינה מגן נגד טילים בליסטיים",
+   "p": "בפריז התחילה ביום רביעי פגישה של ״קואליציית ההגנה מטילים בליסטיים״, שמפתחת עם אוקראינה מערכת יירוט בשם FREYA. בקואליציה 11 מדינות: אוקראינה, צרפת, גרמניה, בריטניה, איטליה, ספרד, דנמרק, הולנד, נורווגיה, שוודיה ופולין, ומשתתפים בה גם נציגי חברות ביטחוניות. אחר כך ייפגשו מקרון וזלנסקי בארמון האליזה, ויתקיים כנס וידאו של ראשי המדינות. לפי האליזה ידונו בחידוש שיחות השלום, בערבויות ביטחון ובשאלה אם הפסקות האש לחג המולד ולשנה החדשה יכולות להפוך להפסקת אש קבועה. הניסויים הראשונים של המערכת מתוכננים לאמצע 2027.",
+   "d": "מקור אוקראיני אחד שקראתי (Ukrinform, סוכנות הידיעות הממלכתית של אוקראינה). רשימת המשתתפים המלאה לא פורסמה.",
    "s": [
     [
-     "TechNode",
-     "https://technode.com/2026/12/15/kling-launches-4-5-preview-with-45-second-videos-and-lower-cost-draft-mode/"
+     "Ukrinform (אוקראינה)",
+     "https://www.ukrinform.net/rubric-polytics/4195827-antiballistic-coalition-meeting-begins-in-paris-ahead-of-expected-talks-between-zelensky-and-macron.html"
+    ]
+   ],
+   "img": [
+    {
+     "u": "https://static.ukrinform.com/photos/2025_07/thumb_files/630_360_1752585043-800.jpg",
+     "by": "pexels.com",
+     "from": "Ukrinform",
+     "link": "https://www.ukrinform.net/rubric-polytics/4195827-antiballistic-coalition-meeting-begins-in-paris-ahead-of-expected-talks-between-zelensky-and-macron.html",
+     "alt": "הגנה אווירית"
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "t": "politics",
+   "h": "הודו מורידה מכסים על כל המוצרים התעשייתיים מארה״ב, ותקנה ב-500 מיליארד דולר",
+   "p": "אחרי שטראמפ ומודי הודיעו בפסגת G20 על ״סיום מהותי״ של המגעים, נציג הסחר האמריקני ג׳יימיסון גריר אמר שהודו הסכימה להוריד או לבטל מכסים על כל המוצרים התעשייתיים מארה״ב ועל הרבה מוצרי מזון וחקלאות. הודו גם התחייבה לקנות בחמש שנים אנרגיה, מטוסים, טכנולוגיה ופחם אמריקניים ב-500 מיליארד דולר. המכס האמריקני על הודו יעמוד על 17%, במקום 25% שהוצעו קודם, אבל עדיין יותר מה-15% שמשלמות האיחוד האירופי, יפן ודרום קוריאה.",
+   "d": "משרד המסחר ההודי מדגיש שהגן על מוצרי חלב, בשר, עופות, תירס, דגנים וטבק, ושיצוא עתיר עובדים בשווי כ-30 מיליארד דולר ייהנה ממכס נמוך. מקור אחד שקראתי (Trak.in ההודי, על פי האינדיאן אקספרס).",
+   "s": [
+    [
+     "Trak.in (הודו)",
+     "https://trak.in/stories/india-us-interim-trade-deal-tariff-cuts-500-billion-imports/"
+    ]
+   ],
+   "img": [
+    {
+     "u": "https://trak.in/stories/wp-content/uploads/2026/12/india-to-slash-tariff-on-all-us-industrial-products-agree-to-by.webp",
+     "by": "",
+     "from": "Trak.in",
+     "link": "https://trak.in/stories/india-us-interim-trade-deal-tariff-cuts-500-billion-imports/",
+     "alt": "הודו וארה״ב"
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "t": "ai",
+   "h": "גוגל ו-Nvidia משיקות מודלים שלא כותבים, רק מחליטים",
+   "p": "שתי החברות השיקו השבוע סוג חדש של מודל: במקום לכתוב טקסט, הוא מחזיר הסתברות לכל אחת מכמה תשובות קבועות מראש, למשל אם לאשר פעולה, לאיזה כלי לנתב בקשה או איך לדרג מסמך. Gemini Decision 2 של גוגל מקבל טקסט, תמונות, שמע, וידאו ו-PDF ועונה תוך 120 עד 170 אלפיות שנייה, ב-10 סנט למיליון טוקנים. Nemotron 3.5 Decision של Nvidia הוא מודל פתוח של 8 מיליארד פרמטרים, ולפי החברה הוא עונה תוך כ-18 אלפיות שנייה. זה מיועד לסוכני AI: בדיקות בטיחות מהירות וזולות לפני כל פעולה.",
+   "d": "נתוני המהירות והדיוק הם של החברות עצמן. Nvidia מביאה גם תוצאות של שותפים, למשל Thoughtworks שתפסה איתו 59 מתוך 66 ניסיונות prompt injection מוסתרים. זה בדיוק הנושא של יחידה 1.1 בלימודי AI.",
+   "s": [
+    [
+     "Analytics India Magazine",
+     "https://analyticsindiamag.com/ai-news/google-launches-gemini-decision-2-with-just-120ms-latency"
     ],
     [
-     "The Neuron",
-     "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-15-2026/"
+     "Creati.ai",
+     "https://creati.ai/ai-news/2026-12-16/nvidia-releases-nemotron-3-5-decision-model-for-faster-ai-agent-routing-and-safety-checks/"
+    ]
+   ],
+   "img": [
+    {
+     "u": "https://cdn-image.creati.ai/ai-news/cover-image/original/nvidia-releases-nemotron-3-5-decision-model-for-faster-ai-agent-routing-and-safety-checks.webp",
+     "by": "",
+     "from": "Creati.ai",
+     "link": "https://creati.ai/ai-news/2026-12-16/nvidia-releases-nemotron-3-5-decision-model-for-faster-ai-agent-routing-and-safety-checks/",
+     "alt": "Nemotron"
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "t": "ai",
+   "h": "Lyria 4 של גוגל מתכננת שיר שלם לפני שהיא מנגנת צליל אחד",
+   "p": "גוגל השיקה את Lyria 4, מודל ליצירת מוזיקה שבונה קודם תוכנית עם זמנים: קצב, כלים, מעברים ומילים. רק אחרי זה הוא מפיק את השמע, וכך אפשר לתקן קטע אחד בלי לייצר מחדש את כל השיר. שיר יכול להימשך מ-45 שניות עד חמש דקות, לעומת 30 שניות ב-Lyria 3. המודל זמין ב-Flow Music, ב-Gemini API וב-AI Studio, ב-10 סנט לשיר, וכל שיר מסומן בסימן מים בלתי נשמע (SynthID).",
+   "d": "מקור אחד שקראתי (SiliconANGLE), שמבוסס על ההודעה של גוגל.",
+   "s": [
+    [
+     "SiliconANGLE",
+     "https://siliconangle.com/2026/12/15/google-launches-lyria-4-an-ai-music-model-that-plans-a-song-before-producing-any-audio/"
+    ]
+   ],
+   "img": [
+    {
+     "u": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/googlelyria4.png",
+     "by": "Google",
+     "from": "SiliconANGLE",
+     "link": "https://siliconangle.com/2026/12/15/google-launches-lyria-4-an-ai-music-model-that-plans-a-song-before-producing-any-audio/",
+     "alt": "Lyria 4"
+    }
+   ]
+  },
+  {
+   "id": "a7",
+   "t": "ai",
+   "h": "Anthropic: הבינה המלאכותית מוסיפה לפריון בארה״ב, אבל עדיין לא משנה שכר ואבטלה",
+   "p": "בדוח מדד הכלכלה של Anthropic לדצמבר, שבדק 63 ענפים עד אמצע 2026, החברה מעריכה שבינה מלאכותית הוסיפה מאז 2025 בין 0.3 ל-1 נקודת אחוז בשנה לצמיחת הפריון בארה״ב. לא נמצא הבדל ברור בשכר או בתעסוקה בין עובדים בתחומים חשופים ל-AI לבין שאר העובדים, אם כי מספר המועסקים בענפים החשופים ירד מאז 2023.",
+   "d": "גילוי נאות: Claude, שכותב את העמוד הזה, הוא מוצר של Anthropic. הדוח עצמו מגדיר את הממצא כ״מרמז ולא מדידה סיבתית נקייה״, והסקר של כ-34 אלף משתמשי Claude לא מייצג את כלל העובדים. מקור אחד שקראתי (Unite.AI).",
+   "s": [
+    [
+     "Unite.AI",
+     "https://www.unite.ai/anthropic-links-ai-to-productivity-growth-not-pay-or-unemployment/"
     ]
    ],
    "img": []
   },
   {
-   "id": "s1",
-   "t": "stories",
-   "h": "חמישה אחים בנו 430 מדרגות על צוק כדי שאמם בת ה-86 תחזור הביתה",
-   "p": "בכפר ינאן שבמחוז ג׳ג׳יאנג בסין רצתה אם בת 86 לחזור לביתה בהרים ולא לגור בעיר. חמשת ילדיה יצקו בעצמם, בזמנם הפנוי ובמשך יותר מחודשיים, שביל של 430 מדרגות ו-11 פניות, ורחפן משא שכור העלה את החומרים לצוק. הם מימנו הכול בעצמם, והאם הוסיפה 50 אלף יואן. ברשת קראו לו “סולם כיבוד ההורים”.",
-   "d": "אתר החדשות הסיני Tide News מביא את הפרטים המלאים; SCMP מהונג קונג מביא ציטוט מהמשפחה: “כשהיינו קטנים היא החזיקה לנו את היד בירידה מההר, עכשיו תורנו להחזיר אותה הביתה”. הסיפור פורסם באמצע נובמבר והמשיך להתגלגל ברשת.",
+   "id": "t3",
+   "t": "tech",
+   "h": "גוגל פותחת לכולם את Gemini שמפעיל את המק",
+   "p": "היכולת של Gemini באפליקציה למק לבצע ברקע משימות של כמה שלבים, כמו למלא טפסים באתר לפי נתונים מ-PDF או לערוך הרבה תמונות בבת אחת, פתוחה עכשיו גם למשתמשים בחינם. בנובמבר היא הייתה רק למנויים בתשלום. המשתמש רואה תצוגה חיה בצ׳אט, בוחר לאילו אפליקציות Gemini ניגש, וצריך לאשר כל פעולה רגישה. בשלב זה רק מגיל 18, בארה״ב, הודו, יפן וקוריאה.",
+   "d": "מקור אחד שקראתי (Engadget). זה מגיע יום אחרי שOpenAI השיקה את Skydive, שעושה דבר דומה.",
    "s": [
     [
-     "Tide News (סין)",
-     "https://tidenews.com.cn/news.html?id=3607184"
+     "Engadget",
+     "https://www.engadget.com/2347493/google-gemini-computer-use-mac-app-free-users/"
+    ]
+   ],
+   "img": [
+    {
+     "u": "https://www.engadget.com/img/gallery/google-makes-geminis-ability-to-do-repetitive-tasks-on-mac-available-to-free-users/l-intro-1797390731.jpg",
+     "by": "Google",
+     "from": "Engadget",
+     "link": "https://www.engadget.com/2347493/google-gemini-computer-use-mac-app-free-users/",
+     "alt": "אייקון Gemini למק"
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "t": "tech",
+   "h": "יהלומים מעבדה במקום נחושת: סטארט-אפ גייס 8.2 מיליון דולר לקירור שבבי AI",
+   "p": "Kara, סטארט-אפ מ-Y Combinator, גייסה 8.2 מיליון דולר בהובלת Initialized Capital, ובין המשקיעים גם פול גרהאם. החברה מחליפה חלק מהנחושת סביב השבב בשכבת יהלום שגודל במעבדה, שמפזרת את החום כדי שהקירור הרגיל יוכל לסלק אותו. יהלום מוליך חום פי חמישה בערך מנחושת, ומחקר עצמאי מיוני מצא שמפזר יהלום הוריד את הטמפרטורה ביותר מ-20 מעלות. החברה מתכננת מפעל בארה״ב.",
+   "d": "Kara עוד לא פרסמה נתוני ביצועים משלה. המקורות: טקקראנץ׳ וסיכום של Creati.ai.",
+   "s": [
+    [
+     "TechCrunch",
+     "https://techcrunch.com/2026/12/14/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/"
     ],
     [
-     "SCMP",
-     "https://www.scmp.com/news/people-culture/trending-china/article/3374598/chinese-siblings-build-430-step-sky-ladder-elderly-mother-who-refuses-live-city"
+     "Creati.ai",
+     "https://creati.ai/ai-news/2026-12-15/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/"
     ]
    ],
    "img": [
     {
-     "u": "https://meizi-chao-pub.8531.cn/2118541106604789768_1280px.jpg?width=1280&height=958",
+     "u": "https://cdn-image.creati.ai/ai-news/cover-image/original/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds.webp",
      "by": "",
-     "from": "Tide News",
-     "link": "https://tidenews.com.cn/news.html?id=3607184",
-     "alt": "המדרגות על הצוק"
-    },
-    {
-     "u": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/11/16/9eced787-d0d1-418c-af3e-9b5f3abb9ab6_7cdfb529.jpg?itok=v11J4mbp&v=1794822400",
-     "by": "QQ.com",
-     "from": "SCMP",
-     "link": "https://www.scmp.com/news/people-culture/trending-china/article/3374598/chinese-siblings-build-430-step-sky-ladder-elderly-mother-who-refuses-live-city",
-     "alt": ""
+     "from": "Creati.ai",
+     "link": "https://creati.ai/ai-news/2026-12-15/kara-raises-8-2m-to-cool-ai-chips-with-lab-grown-diamonds/",
+     "alt": "יהלום על שבב"
     }
    ]
   },
   {
-   "id": "s2",
-   "t": "stories",
-   "h": "27 אלף סחלבים קיבלו בית חדש לפני שכרתו את העצים שלהם",
-   "p": "כשהרחבת כביש בקוז׳יקוד שבמדינת קרלה בהודו איימה על עצים שעליהם גדלו סחלבים, חוקרים העבירו 27,324 סחלבים מ-21 מינים לשלושה אתרים חדשים. אחרי שנה עד שנתיים שרדו 19,511 (71%), וכרבע מהם כבר פרחו. בפארק מוגן שרדו כמעט 88%, ובחוף פתוח לרסס מלח רק 29%.",
-   "d": "מקור אחד שקראתי (Devdiscourse, על מחקר שפורסם בכתב העת Plants). החוקרים מזהירים ששנתיים של מעקב הן מעט מדי.",
+   "id": "c3",
+   "t": "people",
+   "h": "נהג FedEx שאינו יהודי, שמשמיע לילדים מוזיקה חסידית, שר ביידיש בחתונה בלייקווד",
+   "p": "טרוי סמית׳, נהג FedEx בלייקווד שבניו ג׳רזי, התפרסם כשצולם משמיע מוזיקה חסידית לילדים יהודים במסלול החלוקה שלו, ״כדי לשמח אותם״. באוקטובר הזמר החסידי הרשי וינברגר איתר אותו, שר איתו ונתן לו נגן מלא מוזיקה יהודית. ביום שני בלילה הוא כבר הופיע בחתונה חרדית בלייקווד, שר ביידיש ורקד, והאורחים הריעו לו.",
+   "d": "על החתונה קראתי בבלוג החי של טיימס אוף ישראל, שמסתמך על כלי תקשורת מקומיים. הרקע על הפגישה עם וינברגר מ-JFeed.",
    "s": [
     [
-     "Devdiscourse (הודו)",
-     "https://www.devdiscourse.com/article/science-environment/3992891-keralas-orchid-rescue-what-it-takes-to-save-native-plants-from-road-expansion"
+     "Times of Israel",
+     "https://www.timesofisrael.com/liveblog-december-16-2026/"
+    ],
+    [
+     "JFeed",
+     "https://www.jfeed.com/jewish-world/tmu5bx"
     ]
    ],
    "img": [
     {
-     "u": "https://www.devdiscourse.com/img?imageUrl=https://devdiscourse.blob.core.windows.net/devnews/15_10_2026_15_31_15_417353.png&width=920&format=jpeg",
+     "u": "https://a.jfeed.com/v2/articles/tmu5bx/og-image.jpeg",
      "by": "",
-     "from": "Devdiscourse",
-     "link": "https://www.devdiscourse.com/article/science-environment/3992891-keralas-orchid-rescue-what-it-takes-to-save-native-plants-from-road-expansion",
-     "alt": "סחלבים"
+     "from": "JFeed",
+     "link": "https://www.jfeed.com/jewish-world/tmu5bx",
+     "alt": "נהג FedEx עם זמרים חסידיים"
     }
    ]
   },
   {
-   "id": "c1",
-   "t": "people",
-   "h": "בגיל 21: ג׳אבוחיר סינדרוב מאוזבקיסטן הוא אלוף העולם בשחמט",
-   "p": "סינדרוב גבר על אלוף העולם ההודי גוקש דומארג׳ו 7.5–5.5 באליפות העולם בז׳נבה, והבטיח את התואר בתיקו במשחק ה-13, משחק אחד לפני הסוף. את המשחק ה-12 הוא ניצח ביום הולדתו ה-21. הוא אלוף העולם ה-19 בשחמט, וזכה ב-1.45 מיליון דולר.",
-   "d": "מקור אחד שקראתי (Chess.com, שמארגן ומסקר את האליפות יחד עם FIDE).",
-   "s": [
-    [
-     "Chess.com",
-     "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://images.chesscomfiles.com/uploads/v1/news/2303299.e3a30fab.5000x5000o.76a4ae2a336d.png",
-     "by": "Michal Walusza/FIDE",
-     "from": "Chess.com",
-     "link": "https://www.chess.com/news/view/2026-fide-world-chess-championship-game-13",
-     "alt": "סינדרוב"
-    }
-   ]
-  },
-  {
-   "id": "c2",
-   "t": "people",
-   "h": "מגזין טיים בחר במנכ״ל Anthropic, דריו אמודיי, לאיש השנה",
-   "p": "טיים הכריז ב-10 בדצמבר על דריו אמודיי, מייסד ומנכ״ל Anthropic, כאיש השנה 2026. לפי המגזין, מודלי Claude של החברה הפכו למרכזיים בשימוש בבינה מלאכותית בחינוך, בעסקים, במדע ובביטחון. טיים מתאר אותו כמדען שבונה מערכות חזקות ובו בזמן מזהיר מהסכנות שלהן, ומביא דעות שנעות בין “מציל המין האנושי” ל“האיש המסוכן בעולם”.",
-   "d": "גילוי נאות: Claude, שכותב את העמוד הזה, הוא מוצר של Anthropic. מקור אחד שקראתי (רשת התחנות של Cox Media).",
-   "s": [
-    [
-     "WPXI / Cox Media",
-     "https://www.wpxi.com/news/trending/time-person-year-who-is-anthropic-ceo-dario-amodei/ODYT3IOMOFDQRFL5RDNLDONSGE/"
-    ]
-   ],
-   "img": [
-    {
-     "u": "https://cmg-cmg-tv-10080-prod.cdn.arcpublishing.com/resizer/v2/https%3A%2F%2Fcloudfront-us-east-1.images.arcpublishing.com%2Fcmg%2FJPS5T5ZU7VGZNMDVCQPQVKJZNQ.jpg?auth=6ec11835704505c1396393152549ad3137196b8639778f443150b5f96598b560&width=1200&height=630&smart=true",
-     "by": "Finn Gomez/Getty Images",
-     "from": "WPXI",
-     "link": "https://www.wpxi.com/news/trending/time-person-year-who-is-anthropic-ceo-dario-amodei/ODYT3IOMOFDQRFL5RDNLDONSGE/",
-     "alt": "דריו אמודיי"
-    }
-   ]
-  },
-  {
-   "id": "d1",
+   "id": "d2",
    "t": "different",
-   "h": "מתחת לים מול חוף הכרמל: שרידי יישוב מתקופת הברונזה",
-   "p": "חוקרים מאוניברסיטת חיפה ומאוניברסיטת קליפורניה בסן דייגו סקרו בין 2017 ל-2025 את מפרץ נווה ים, ליד תל נאמי, ומצאו מתחת למים שרידי בתים לאורך כ-50 מטר, חלקם רק 40 ס״מ מתחת לקרקעית, שלושה קברים בנויים אבן ועשרה עוגנים. תל נאמי היה מרכז מסחר לפני כ-4,000 שנה, ונחושת שנמצאה במפרץ נקשרה בעבר למכרות בערבה. מפלס הים עלה מאז לפחות בשני מטרים. המחקר פורסם בכתב העת Antiquity.",
-   "d": "מקור אחד שקראתי (Greek Reporter, על פי המאמר המדעי).",
+   "h": "ליד מקדש חתשפסות בלוקסור: קבר שלם של מושל מצרי מלפני 3,500 שנה",
+   "p": "משלחת משותפת של המועצה העליונה לעתיקות במצרים ושל קרן זאהי חוואס מצאה במזרח אל-עסאסיף, בגדה המערבית של הנילוס, את קברו של טטינפר, פקיד בכיר ששימש מושל מקומי בתקופת השושלת ה-17. הקבר נמצא שלם: המומיה בארון קבורה מעוטר, ארבעה כדים לאיברים הפנימיים, ורהיטים כמו כיסא רחצה מעץ, כיסא ושולחן מנחות. החפירה התחילה באוקטובר 2022.",
+   "d": "התגלה לפני כמה ימים, ועוד לא הופיע כאן. מקור אחד שקראתי (Archaeology Magazine), שמבוסס על משרד העתיקות המצרי.",
    "s": [
     [
-     "Greek Reporter",
-     "https://greekreporter.com/2026/12/10/submerged-bronze-age-city-israel/"
+     "Archaeology Magazine",
+     "https://archaeologymag.com/2026/12/tomb-of-egyptian-governor-near-hatshepsuts-temple/"
     ]
    ],
    "img": [
     {
-     "u": "https://greekreporter.com/wp-content/uploads/2026/12/a-diver-examines-an-ancient-stone-anchor-on-the-seabed-near-the-bronze-age-settlement-of-tel-nami-off-israels-mediterranean-coast-credit-marko-runjajic-ccby4.png",
-     "by": "Marko Runjajić, CC BY 4.0",
-     "from": "Greek Reporter",
-     "link": "https://greekreporter.com/2026/12/10/submerged-bronze-age-city-israel/",
-     "alt": "צוללן ליד עוגן אבן עתיק"
+     "u": "https://archaeologymag.com/wp-content/uploads/governor-near-hatshepsuts-temple-1.webp",
+     "by": "משרד התיירות והעתיקות המצרי",
+     "from": "Archaeology Magazine",
+     "link": "https://archaeologymag.com/2026/12/tomb-of-egyptian-governor-near-hatshepsuts-temple/",
+     "alt": "כיסא רחצה מעץ מהקבר"
     }
    ]
   }
@@ -821,5 +594,5 @@
    }
   ]
  },
- "rev": 1797401027
+ "rev": 1797425431
 }
