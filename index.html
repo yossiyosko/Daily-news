@@ -381,16 +381,16 @@ body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;color:#efe7d2;f
    <p class="par">${esc(D.parasha)}</p>
    <p class="sub">${esc(hebDate(D.f))}</p>
    <div class="cards"><div class="card"><h3>כניסה ויציאה</h3>
-   <div class="grid">${row("הדלקת נרות",D.candles)}${row("שקיעה ביום שישי",zf.sunset)}${row("צאת השבת",D.havdalah)}${row("רבנו תם (72 דקות)",zs.tzeit72min)}</div></div>
+   <div class="grid">${row("הדלקת נרות",D.candles)}${row("שקיעה ביום שישי",zf.sunset)}${row("צאת השבת",D.havdalah)}</div></div>
    <div class="card"><h3>זמני היום, שבת</h3>
    <div class="grid">${row("עלות השחר",zs.alotHaShachar)}${row("הנץ החמה",zs.sunrise)}${row("סוף ק״ש מג״א",zs.sofZmanShmaMGA)}${row("סוף ק״ש גר״א",zs.sofZmanShma)}${row("סוף תפילה מג״א",zs.sofZmanTfillaMGA)}${row("סוף תפילה גר״א",zs.sofZmanTfilla)}${row("חצות",zs.chatzot)}${row("מנחה גדולה",zs.minchaGedola)}${row("פלג המנחה",zs.plagHaMincha)}${row("שקיעה",zs.sunset)}</div></div></div>
-   <p class="city">הזמנים מחושבים ל<b>${esc(C.he)}</b> · הדלקת נרות ${esc(C.bNote)} · צאת השבת כשנראים שלושה כוכבים קטנים · מקור: Hebcal.com</p>`;
+   <p class="city">הזמנים מחושבים ל<b>${esc(C.he)}</b> · הדלקת נרות ${esc(C.bNote)} · צאת השבת כשנראים שלושה כוכבים קטנים · מקור: Hebcal.com · בלוחות החרדיים צאת השבת יכולה להיות דקה־שתיים מאוחר יותר, אז כדאי לחכות כמה דקות או לבדוק בלוח של בית הכנסת</p>`;
   document.getElementById("shabx").onclick=()=>{LS("shabbat_done_"+D.f,1);location.reload()};
   const hav=T(D.havdalah);
   let prev="";const tick=()=>{const n=new Date(),t=hm(n),el=document.getElementById("shabclk");
    if(t!==prev){el.innerHTML=[...t].map((ch,i)=>`<span class="${ch===":"?"col":""}${prev&&prev[i]!==ch?" in":""}">${ch}</span>`).join("");prev=t}
-   const o=n>=hav;document.getElementById("shabout").classList.toggle("on",o);
-   if(o){document.getElementById("shabst").textContent="שבוע טוב";document.getElementById("shabouttx").textContent="יצאה שבת ב־"+hm(hav)+". לחץ על ה־X כדי לעבור לאתר של מוצאי שבת."}
+   const o=n>=new Date(hav.getTime()+10*60e3);document.getElementById("shabout").classList.toggle("on",o);
+   if(o){document.getElementById("shabst").textContent="שבוע טוב";document.getElementById("shabouttx").textContent="צאת השבת לפי Hebcal הייתה ב־"+hm(hav)+". לחץ על ה־X כדי לעבור לאתר של מוצאי שבת."}
    clearTimeout(clockT);clockT=setTimeout(tick,(60-n.getSeconds())*1000+300)};
   tick();wake();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){tick();wake()}});
  }
@@ -413,8 +413,8 @@ body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;color:#efe7d2;f
   const c=cityId(),C=c&&cityObj(c);bar.classList.add("on");const A=LS("shabbat_auto_"+f)||{},man=LS("shabbat_manual_"+f);
   const how=man?"בחרת את העיר בעצמך":A.city&&A.city===c?(c.startsWith("here:")?`<span class="warn">המיקום של הטלפון לא ליד בית מאיר, בני ברק או ירושלים (הכי קרוב: ${esc(CITIES[A.near].he)}, ${A.km} ק״מ). הזמנים מחושבים למיקום המדויק של הטלפון.</span>`:`נקבע לבד לפי המיקום של הטלפון (${A.km} ק״מ ממנה)`):A.err==="denied"?`<span class="warn">הטלפון לא נתן לבדוק מיקום, אז העיר לא נבדקה השבוע.</span>`:A.err?`<span class="warn">לא הצלחתי לבדוק מיקום, אז העיר לא נבדקה השבוע.</span>`:"";
   if(!D){bar.innerHTML=`<div class="row"><span><b>זמני שבת:</b> ${how||"לא הצלחתי לדעת איפה אתה."} באיזו עיר אתה בשבת הזאת?</span> ${chooser(c)}</div>`;wireBar();return}
-  const motzei=new Date()>=T(D.havdalah);
-  if(motzei){bar.innerHTML=`<div class="row"><span><b>שבוע טוב.</b> יצאה שבת ב־${hm(T(D.havdalah))} (${esc(C.he)}). למטה המהדורה האחרונה שהתפרסמה.</span></div>`;return}
+  const motzei=new Date()>=new Date(T(D.havdalah).getTime()+10*60e3);
+  if(motzei){bar.innerHTML=`<div class="row"><span><b>שבוע טוב.</b> צאת השבת לפי Hebcal הייתה ב־${hm(T(D.havdalah))} (${esc(C.he)}). למטה המהדורה האחרונה שהתפרסמה.</span></div>`;return}
   bar.innerHTML=`<div class="row"><span><b>${esc(D.parasha)}</b> · <b>${esc(C.he)}</b>: הדלקת נרות <b>${hm(T(D.candles))}</b> · צאת השבת <b>${hm(T(D.havdalah))}</b></span></div>
    <div class="row"><small>${how}</small> <span>לשנות: ${chooser(c)}</span> <button type="button" id="shabgeo">לפי המיקום</button></div>
    <div><small>מקור: Hebcal.com · הדלקת נרות ${esc(C.bNote)} · מהדלקת הנרות האתר עובר לבד למסך שבת.</small> <small id="shabgeotx"></small></div>`;wireBar()}
