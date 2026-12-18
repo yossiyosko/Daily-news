@@ -384,7 +384,7 @@ body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;color:#efe7d2;f
    <div class="grid">${row("הדלקת נרות",D.candles)}${row("שקיעה ביום שישי",zf.sunset)}${row("צאת השבת",D.havdalah)}</div></div>
    <div class="card"><h3>זמני היום, שבת</h3>
    <div class="grid">${row("עלות השחר",zs.alotHaShachar)}${row("הנץ החמה",zs.sunrise)}${row("סוף ק״ש מג״א",zs.sofZmanShmaMGA)}${row("סוף ק״ש גר״א",zs.sofZmanShma)}${row("סוף תפילה מג״א",zs.sofZmanTfillaMGA)}${row("סוף תפילה גר״א",zs.sofZmanTfilla)}${row("חצות",zs.chatzot)}${row("מנחה גדולה",zs.minchaGedola)}${row("פלג המנחה",zs.plagHaMincha)}${row("שקיעה",zs.sunset)}</div></div></div>
-   <p class="city">הזמנים מחושבים ל<b>${esc(C.he)}</b> · הדלקת נרות ${esc(C.bNote)} · צאת השבת כשנראים שלושה כוכבים קטנים · מקור: Hebcal.com · בלוחות החרדיים צאת השבת יכולה להיות דקה־שתיים מאוחר יותר, אז כדאי לחכות כמה דקות או לבדוק בלוח של בית הכנסת</p>`;
+   <p class="city">הזמנים מחושבים ל<b>${esc(C.he)}</b> · הדלקת נרות ${esc(C.bNote)} · צאת השבת כשנראים שלושה כוכבים קטנים · מקור: Hebcal.com · לוחות שונים נותנים זמנים שונים, אז הזמנים כאן הם רק לעזרה: לך לפי הלוח שאתה נוהג לפיו</p>`;
   document.getElementById("shabx").onclick=()=>{LS("shabbat_done_"+D.f,1);location.reload()};
   const hav=T(D.havdalah);
   let prev="";const tick=()=>{const n=new Date(),t=hm(n),el=document.getElementById("shabclk");
