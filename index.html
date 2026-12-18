@@ -268,6 +268,141 @@ footer{padding:40px 20px 70px;text-align:center;color:var(--mute);font-size:14px
 </style>
 </head>
 <body>
+<style>
+#shabbar{display:none;position:relative;z-index:50;margin:0;padding:10px 14px;background:#141a33;color:#fff;font-size:15px;line-height:1.5;border-bottom:1px solid #ffffff33}
+#shabbar.on{display:block}
+#shabbar b{color:#f6c96b}
+#shabbar .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#shabbar button{font:inherit;font-size:14px;color:#fff;background:#ffffff1f;border:1px solid #ffffff55;border-radius:999px;padding:3px 12px;cursor:pointer}
+#shabbar button[aria-pressed=true]{background:#f6c96b;color:#141a33;border-color:#f6c96b}
+#shabbar .warn{color:#ffb4a8}
+#shabbar small{opacity:.8}
+#shab{display:none}
+body.shab{overflow:hidden;background:#000!important}
+body.shab>*:not(#shab):not(script):not(style){display:none!important}
+body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;background:#000;color:#e9e4d4;flex-direction:column;align-items:center;justify-content:flex-start;padding:max(18px,env(safe-area-inset-top)) 16px 16px;overflow:hidden;font-family:system-ui,"Segoe UI",Arial,sans-serif;text-align:center}
+#shab .out{display:none;width:100%;max-width:560px;margin-bottom:10px;background:#1d2a1d;border:1px solid #6fbf73;border-radius:14px;padding:8px 12px;font-size:16px;align-items:center;justify-content:space-between;gap:10px}
+#shab .out.on{display:flex}
+#shab .out button{font:inherit;font-size:22px;line-height:1;background:none;border:1px solid #6fbf73;color:#e9e4d4;border-radius:10px;width:40px;height:40px;cursor:pointer}
+#shab .st{font-size:22px;color:#f6c96b;margin:4px 0 0}
+#shab .clk{font-size:min(26vw,150px);font-weight:300;letter-spacing:2px;line-height:1.05;font-variant-numeric:tabular-nums;margin:2px 0}
+#shab .par{font-size:20px;margin:0 0 4px}
+#shab .sub{font-size:14px;opacity:.75;margin:0 0 10px}
+#shab .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;width:100%;max-width:560px;font-size:15px;text-align:right}
+#shab .grid div{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff14;padding:3px 0}
+#shab .grid span:last-child{font-variant-numeric:tabular-nums}
+#shab h3{font-size:14px;font-weight:600;opacity:.7;margin:12px 0 4px;width:100%;max-width:560px;text-align:right}
+#shab .city{margin-top:auto;font-size:14px;opacity:.85;padding-top:10px}
+@media (max-height:640px){#shab .clk{font-size:min(20vw,96px)}#shab .grid{font-size:13px}}
+</style>
+<div id="shabbar" role="region" aria-label="זמני שבת"></div>
+<div id="shab" aria-live="off"></div>
+<script>
+/* ---------- Shabbat mode ----------
+   Times come only from Hebcal.com (shabbat + zmanim APIs, CC BY 4.0), fetched on Friday and kept in this device's storage.
+   From candle lighting the page shows only a quiet clock screen until he presses X after Shabbat ends. */
+(function(){
+ const TZ="Asia/Jerusalem";
+ const CITIES={
+  "beit-meir":{he:"בית מאיר",lat:31.7958,lon:35.0373,b:40,bNote:"40 דקות לפני השקיעה, כמנהג ירושלים והסביבה"},
+  "bnei-brak":{he:"בני ברק",lat:32.0809,lon:34.8338,b:20,bNote:"20 דקות לפני השקיעה, ברירת המחדל של Hebcal בישראל"},
+  "jerusalem":{he:"ירושלים",lat:31.7683,lon:35.2137,b:40,bNote:"40 דקות לפני השקיעה, כמנהג ירושלים"}
+ };
+ const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+ const ymd=d=>new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
+ const dow=d=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short"}).format(d));
+ const hm=d=>new Intl.DateTimeFormat("he-IL",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+ const addDays=(s,n)=>{const d=new Date(s+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ // the Friday of this Shabbat: Friday itself, or Saturday's day before; other days have none
+ function friday(now){const w=dow(now),t=ymd(now);return w===5?t:w===6?addDays(t,-1):null}
+ const cityId=()=>{const c=LS("shabbat_city");return CITIES[c]?c:null};
+ const key=(f,c)=>"shabbat_"+f+"_"+c;
+ async function fetchData(f,c){
+  const C=CITIES[c],[y,m,d]=f.split("-"),sat=addDays(f,1);
+  const loc=`latitude=${C.lat}&longitude=${C.lon}&tzid=${TZ}`;
+  const [sh,zf,zs]=await Promise.all([
+   fetch(`https://www.hebcal.com/shabbat?cfg=json&${loc}&b=${C.b}&M=on&lg=he&gy=${+y}&gm=${+m}&gd=${+d}`).then(r=>{if(!r.ok)throw 0;return r.json()}),
+   fetch(`https://www.hebcal.com/zmanim?cfg=json&${loc}&date=${f}`).then(r=>r.ok?r.json():null).catch(()=>null),
+   fetch(`https://www.hebcal.com/zmanim?cfg=json&${loc}&date=${sat}`).then(r=>{if(!r.ok)throw 0;return r.json()})]);
+  const it=sh.items||[],find=k=>it.find(x=>x.category===k&&(k==="parashat"||x.date.slice(0,10)===(k==="candles"?f:sat)));
+  const cand=find("candles"),hav=find("havdalah"),par=it.find(x=>x.category==="parashat");
+  if(!cand||!hav)throw 0;
+  const D={city:c,f,candles:cand.date,havdalah:hav.date,parasha:par?(par.hebrew||par.title):"",hdate:par&&par.hdate||"",
+   haftarah:par&&par.leyning&&par.leyning.haftarah||"",zf:zf&&zf.times||{},zs:zs.times||{},got:new Date().toISOString()};
+  LS(key(f,c),D);return D}
+ async function data(f,c){return LS(key(f,c))||fetchData(f,c)}
+ const T=s=>s?new Date(s):null;
+ const hebDate=f=>{try{return "שבת, "+new Intl.DateTimeFormat("he-IL-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(addDays(f,1)+"T12:00:00Z"))}catch(e){return ""}};
+
+ /* ----- the Shabbat screen ----- */
+ let clockT=null,lock=null,entered=false;
+ async function wake(){try{if("wakeLock" in navigator&&document.visibilityState==="visible"){lock=await navigator.wakeLock.request("screen")}}catch(e){}}
+ function enter(D){
+  if(entered)return;entered=true;window.SHAB_ON=true;document.body.classList.add("shab");document.title="שבת שלום";
+  const C=CITIES[D.city],zs=D.zs,zf=D.zf;
+  const row=(n,v)=>v?`<div><span>${n}</span><span>${hm(T(v))}</span></div>`:"";
+  document.getElementById("shab").innerHTML=`
+   <div class="out" id="shabout"><span id="shabouttx"></span><button type="button" id="shabx" aria-label="יציאה ממצב שבת">✕</button></div>
+   <p class="st" id="shabst">נכנסה שבת</p>
+   <div class="clk" id="shabclk"></div>
+   <p class="par">${esc(D.parasha)}</p>
+   <p class="sub">${esc(hebDate(D.f))}</p>
+   <h3>כניסה ויציאה</h3>
+   <div class="grid">${row("הדלקת נרות",D.candles)}${row("שקיעה ביום שישי",zf.sunset)}${row("צאת השבת",D.havdalah)}${row("רבנו תם (72 דקות)",zs.tzeit72min)}</div>
+   <h3>זמני היום, שבת</h3>
+   <div class="grid">${row("עלות השחר",zs.alotHaShachar)}${row("הנץ החמה",zs.sunrise)}${row("סוף ק״ש מג״א",zs.sofZmanShmaMGA)}${row("סוף ק״ש גר״א",zs.sofZmanShma)}${row("סוף תפילה מג״א",zs.sofZmanTfillaMGA)}${row("סוף תפילה גר״א",zs.sofZmanTfilla)}${row("חצות",zs.chatzot)}${row("מנחה גדולה",zs.minchaGedola)}${row("פלג המנחה",zs.plagHaMincha)}${row("שקיעה",zs.sunset)}</div>
+   <p class="city">הזמנים מחושבים ל<b>${esc(C.he)}</b> · הדלקת נרות ${esc(C.bNote)} · צאת השבת כשנראים שלושה כוכבים קטנים · מקור: Hebcal.com</p>`;
+  document.getElementById("shabx").onclick=()=>{LS("shabbat_done_"+D.f,1);location.reload()};
+  const hav=T(D.havdalah);
+  const tick=()=>{const n=new Date();document.getElementById("shabclk").textContent=hm(n);
+   const o=n>=hav;document.getElementById("shabout").classList.toggle("on",o);
+   if(o){document.getElementById("shabst").textContent="שבוע טוב";document.getElementById("shabouttx").textContent="יצאה שבת ב־"+hm(hav)+". לחץ על ה־X כדי לעבור לאתר של מוצאי שבת."}
+   clearTimeout(clockT);clockT=setTimeout(tick,(60-n.getSeconds())*1000+300)};
+  tick();wake();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){tick();wake()}});
+ }
+
+ /* ----- Friday line on the normal site ----- */
+ const bar=document.getElementById("shabbar");
+ function chooser(sel){return Object.entries(CITIES).map(([k,v])=>`<button type="button" data-city="${k}" aria-pressed="${k===sel}">${esc(v.he)}</button>`).join(" ")}
+ function wireBar(){bar.querySelectorAll("[data-city]").forEach(b=>b.onclick=()=>{LS("shabbat_city",b.dataset.city);start()});
+  const g=bar.querySelector("#shabgeo");if(g)g.onclick=checkGeo}
+ function checkGeo(){const out=bar.querySelector("#shabgeotx");if(!navigator.geolocation){out.textContent="המכשיר לא נותן לבדוק מיקום.";return}
+  out.textContent="בודק מיקום…";
+  navigator.geolocation.getCurrentPosition(p=>{const {latitude:a,longitude:o}=p.coords;
+   const km=(c)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(c.lat-a),dn=r(c.lon-o);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+   const L=Object.entries(CITIES).map(([k,c])=>[k,km(c)]).sort((x,y)=>x[1]-y[1]),[nk,nd]=L[0],cur=cityId();
+   if(nd>15){out.innerHTML=`<span class="warn">המכשיר לא נמצא ליד אף אחת מהערים ברשימה (הכי קרוב: ${esc(CITIES[nk].he)}, ${Math.round(nd)} ק״מ). הזמנים כאן לא בהכרח מתאימים למקום שלך.</span>`;return}
+   if(nk===cur){out.textContent=`המיקום מתאים: המכשיר ליד ${CITIES[nk].he} (${Math.round(nd)} ק״מ).`;return}
+   out.innerHTML=`<span class="warn">המכשיר ליד ${esc(CITIES[nk].he)} (${Math.round(nd)} ק״מ), אבל בחרת ${esc(cur?CITIES[cur].he:"עיר אחרת")}.</span> <button type="button" data-city="${nk}">לעבור ל${esc(CITIES[nk].he)}</button>`;wireBar()},
+   ()=>{out.textContent="לא קיבלתי הרשאה למיקום. אפשר לבחור עיר ידנית."},{timeout:15000,maximumAge:600000})}
+ function showBar(D,f){
+  const c=cityId(),C=c&&CITIES[c];bar.classList.add("on");
+  if(!D){bar.innerHTML=`<div class="row"><span><b>זמני שבת:</b> באיזו עיר אתה בשבת הזאת?</span> ${chooser(c)}</div>`;wireBar();return}
+  const motzei=new Date()>=T(D.havdalah);
+  if(motzei){bar.innerHTML=`<div class="row"><span><b>שבוע טוב.</b> יצאה שבת ב־${hm(T(D.havdalah))} (${esc(C.he)}). למטה המהדורה האחרונה שהתפרסמה.</span></div>`;return}
+  bar.innerHTML=`<div class="row"><span><b>${esc(D.parasha)}</b> · ${esc(C.he)}: הדלקת נרות <b>${hm(T(D.candles))}</b> · צאת השבת <b>${hm(T(D.havdalah))}</b></span>
+   <span>${chooser(c)}</span> <button type="button" id="shabgeo">לבדוק לפי המיקום שלי</button></div>
+   <div><small>מקור: Hebcal.com · הדלקת נרות ${esc(C.bNote)} · מהדלקת הנרות האתר עובר לבד למסך שבת.</small> <small id="shabgeotx"></small></div>`;wireBar()}
+ let watchT=null;
+ async function start(){
+  clearTimeout(watchT);const now=new Date(),f=friday(now);
+  if(!f){bar.classList.remove("on");return}
+  const c=cityId();if(!c){showBar(null,f);return}
+  let D=null;try{D=await data(f,c)}catch(e){bar.classList.add("on");bar.innerHTML=`<div class="row"><span class="warn">לא הצלחתי להביא את זמני השבת מ־Hebcal כרגע. מסך השבת לא יופעל לבד בלי הזמנים.</span> ${chooser(c)}</div>`;wireBar();watchT=setTimeout(start,120000);return}
+  const cand=T(D.candles),hav=T(D.havdalah),done=LS("shabbat_done_"+f);
+  if(!done&&now>=cand&&now<new Date(hav.getTime()+10*3600e3)){enter(D);return}
+  showBar(D,f);
+  if(now<cand){const ms=cand-now;watchT=setTimeout(()=>location.reload(),Math.min(ms+500,2147483000))}
+ }
+ // decide synchronously from storage when possible, so on Shabbat nothing else loads
+ (function(){const now=new Date(),f=friday(now),c=cityId();if(!f||!c)return;const D=LS(key(f,c));if(!D)return;
+  if(!LS("shabbat_done_"+f)&&now>=T(D.candles)&&now<new Date(T(D.havdalah).getTime()+10*3600e3))window.SHAB_ON=true})();
+ window.SHAB_START=start;
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>
+
 <div id="bg"><i class="on"></i><i></i><i></i><i></i></div>
 <div id="sky" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
@@ -645,7 +780,7 @@ async function loadEdition(){
  if(ok(l)&&ok(r))return (r.edition>l.edition||(r.edition===l.edition&&(r.rev||0)>(l.rev||0)))?r:l;
  if(ok(r))return r; if(ok(l))return l; throw new Error("no edition");
 }
-loadEdition().then(j=>{D=j;applyTheme(D.theme);render();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),300)}})
+if(!window.SHAB_ON)loadEdition().then(j=>{D=j;applyTheme(D.theme);render();if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),300)}})
  .catch(()=>{document.getElementById("main").innerHTML='<section class="slide"><div class="in-w"><h1 class="disp">לא הצלחתי לטעון את המהדורה</h1><p>נסה לרענן את הדף.</p></div></section>'});
 </script>
 <script>
