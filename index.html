@@ -266,6 +266,10 @@ footer{padding:40px 20px 70px;text-align:center;color:var(--mute);font-size:14px
  html{scroll-behavior:auto}
 }
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a0c18">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <style>
@@ -280,20 +284,33 @@ footer{padding:40px 20px 70px;text-align:center;color:var(--mute);font-size:14px
 #shab{display:none}
 body.shab{overflow:hidden;background:#000!important}
 body.shab>*:not(#shab):not(script):not(style){display:none!important}
-body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;background:#000;color:#e9e4d4;flex-direction:column;align-items:center;justify-content:flex-start;padding:max(18px,env(safe-area-inset-top)) 16px 16px;overflow:hidden;font-family:system-ui,"Segoe UI",Arial,sans-serif;text-align:center}
-#shab .out{display:none;width:100%;max-width:560px;margin-bottom:10px;background:#1d2a1d;border:1px solid #6fbf73;border-radius:14px;padding:8px 12px;font-size:16px;align-items:center;justify-content:space-between;gap:10px}
+body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;color:#efe7d2;flex-direction:column;align-items:center;justify-content:flex-start;padding:max(22px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));overflow:hidden;font-family:system-ui,"Segoe UI",Arial,sans-serif;text-align:center;
+ background:radial-gradient(120% 60% at 50% 0%,#2a2350 0%,#121534 38%,#06070f 75%,#000 100%)}
+#shab::before{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:radial-gradient(80% 100% at 50% 100%,#f6c96b14,transparent 70%);pointer-events:none}
+#shab .out{display:none;width:100%;max-width:560px;margin-bottom:10px;background:#16301f;border:1px solid #6fbf73;border-radius:16px;padding:8px 12px;font-size:16px;align-items:center;justify-content:space-between;gap:10px}
 #shab .out.on{display:flex}
-#shab .out button{font:inherit;font-size:22px;line-height:1;background:none;border:1px solid #6fbf73;color:#e9e4d4;border-radius:10px;width:40px;height:40px;cursor:pointer}
-#shab .st{font-size:22px;color:#f6c96b;margin:4px 0 0}
-#shab .clk{font-size:min(26vw,150px);font-weight:300;letter-spacing:2px;line-height:1.05;font-variant-numeric:tabular-nums;margin:2px 0}
-#shab .par{font-size:20px;margin:0 0 4px}
-#shab .sub{font-size:14px;opacity:.75;margin:0 0 10px}
-#shab .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;width:100%;max-width:560px;font-size:15px;text-align:right}
-#shab .grid div{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff14;padding:3px 0}
-#shab .grid span:last-child{font-variant-numeric:tabular-nums}
-#shab h3{font-size:14px;font-weight:600;opacity:.7;margin:12px 0 4px;width:100%;max-width:560px;text-align:right}
-#shab .city{margin-top:auto;font-size:14px;opacity:.85;padding-top:10px}
-@media (max-height:640px){#shab .clk{font-size:min(20vw,96px)}#shab .grid{font-size:13px}}
+#shab .out button{font:inherit;font-size:22px;line-height:1;background:none;border:1px solid #6fbf73;color:#efe7d2;border-radius:12px;width:42px;height:42px;cursor:pointer}
+#shab .cnd{width:64px;height:54px;margin:2px 0 0}
+#shab .st{font-size:24px;letter-spacing:1px;color:#f6c96b;margin:2px 0 0;font-weight:600}
+#shab .clk{display:flex;direction:ltr;justify-content:center;font-size:min(27vw,168px);font-weight:200;line-height:1.05;font-variant-numeric:tabular-nums;margin:0;color:#fbf5e6;text-shadow:0 0 28px #f6c96b33}
+#shab .clk span{display:inline-block;min-width:.6em}
+#shab .clk span.col{min-width:.3em;opacity:.55}
+#shab .clk span.in{animation:dIn .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes dIn{from{transform:translateY(-35%);opacity:0;filter:blur(3px)}to{transform:none;opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){#shab .clk span.in{animation:none}}
+#shab .par{font-size:22px;margin:0 0 2px;font-weight:600}
+#shab .sub{font-size:14px;opacity:.7;margin:0 0 12px}
+#shab .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:620px}
+#shab .card{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:18px;padding:10px 12px;text-align:right}
+#shab .card h3{font-size:13px;font-weight:600;color:#f6c96b;opacity:.9;margin:0 0 4px}
+#shab .grid{display:flex;flex-direction:column;font-size:15px}
+#shab .grid div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #ffffff0f}
+#shab .grid div:last-child{border:0}
+#shab .grid span:last-child{font-variant-numeric:tabular-nums;color:#fbf5e6}
+#shab .city{margin-top:auto;font-size:14px;opacity:.85;padding-top:10px;line-height:1.5}
+#shab .city b{color:#f6c96b}
+@media (max-width:420px){#shab .cards{grid-template-columns:1fr}#shab .grid{font-size:14px}}
+@media (max-height:700px){#shab .clk{font-size:min(20vw,110px)}#shab .cnd{display:none}#shab .grid{font-size:13px}}
 </style>
 <div id="shabbar" role="region" aria-label="זמני שבת"></div>
 <div id="shab" aria-live="off"></div>
@@ -316,10 +333,24 @@ body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;background:#000
  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  // the Friday of this Shabbat: Friday itself, or Saturday's day before; other days have none
  function friday(now){const w=dow(now),t=ymd(now);return w===5?t:w===6?addDays(t,-1):null}
- const cityId=()=>{const c=LS("shabbat_city");return CITIES[c]?c:null};
+ const cityObj=c=>{if(CITIES[c])return CITIES[c];const m=/^here:(-?[\d.]+),(-?[\d.]+)$/.exec(c||"");
+  return m?{he:"המיקום של הטלפון",lat:+m[1],lon:+m[2],b:20,bNote:"20 דקות לפני השקיעה (ברירת המחדל של Hebcal בישראל), כי זה לא אחד המקומות שאני מכיר"}:null};
+ const cityId=()=>{const c=LS("shabbat_city");return cityObj(c)?c:null};
+ const kmTo=(a,o,c)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(c.lat-a),dn=r(c.lon-o);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+ // on Friday the city is set from the phone's location, unless he chose one by hand for this Shabbat
+ function autoCity(f){return new Promise(res=>{
+  if(LS("shabbat_manual_"+f)||!navigator.geolocation)return res();
+  const A=LS("shabbat_auto_"+f);if(A&&Date.now()-A.t<30*60e3)return res();
+  let done=false;const fin=()=>{if(!done){done=true;res()}};setTimeout(()=>{if(!done){LS("shabbat_auto_"+f,{t:Date.now(),err:"timeout"});fin()}},25000);
+  if(bar.classList.contains("on")||!cityId()){bar.classList.add("on");bar.innerHTML=`<div class="row"><span><b>זמני שבת:</b> בודק איפה אתה לפי המיקום של הטלפון…</span></div>`}
+  navigator.geolocation.getCurrentPosition(p=>{if(done)return;const {latitude:a,longitude:o}=p.coords;
+   const L=Object.entries(CITIES).map(([k,c])=>[k,kmTo(a,o,c)]).sort((x,y)=>x[1]-y[1]),[nk,nd]=L[0];
+   const c=nd<=15?nk:"here:"+a.toFixed(3)+","+o.toFixed(3);
+   LS("shabbat_city",c);LS("shabbat_auto_"+f,{t:Date.now(),city:c,km:Math.round(nd),near:nk});fin()},
+   e=>{LS("shabbat_auto_"+f,{t:Date.now(),err:e&&e.code===1?"denied":"fail"});fin()},{timeout:20000,maximumAge:15*60e3,enableHighAccuracy:false})})}
  const key=(f,c)=>"shabbat_"+f+"_"+c;
  async function fetchData(f,c){
-  const C=CITIES[c],[y,m,d]=f.split("-"),sat=addDays(f,1);
+  const C=cityObj(c),[y,m,d]=f.split("-"),sat=addDays(f,1);
   const loc=`latitude=${C.lat}&longitude=${C.lon}&tzid=${TZ}`;
   const [sh,zf,zs]=await Promise.all([
    fetch(`https://www.hebcal.com/shabbat?cfg=json&${loc}&b=${C.b}&M=on&lg=he&gy=${+y}&gm=${+m}&gd=${+d}`).then(r=>{if(!r.ok)throw 0;return r.json()}),
@@ -340,22 +371,24 @@ body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;background:#000
  async function wake(){try{if("wakeLock" in navigator&&document.visibilityState==="visible"){lock=await navigator.wakeLock.request("screen")}}catch(e){}}
  function enter(D){
   if(entered)return;entered=true;window.SHAB_ON=true;document.body.classList.add("shab");document.title="שבת שלום";
-  const C=CITIES[D.city],zs=D.zs,zf=D.zf;
+  const C=cityObj(D.city),zs=D.zs,zf=D.zf;
   const row=(n,v)=>v?`<div><span>${n}</span><span>${hm(T(v))}</span></div>`:"";
   document.getElementById("shab").innerHTML=`
    <div class="out" id="shabout"><span id="shabouttx"></span><button type="button" id="shabx" aria-label="יציאה ממצב שבת">✕</button></div>
+   <svg class="cnd" viewBox="0 0 64 54" aria-hidden="true"><g fill="#efe7d2"><rect x="18" y="24" width="8" height="28" rx="2"/><rect x="38" y="24" width="8" height="28" rx="2"/></g><g fill="#f6c96b"><ellipse cx="22" cy="14" rx="4.5" ry="9"/><ellipse cx="42" cy="14" rx="4.5" ry="9"/></g><g fill="#fff4d6"><ellipse cx="22" cy="17" rx="2" ry="4.5"/><ellipse cx="42" cy="17" rx="2" ry="4.5"/></g></svg>
    <p class="st" id="shabst">נכנסה שבת</p>
    <div class="clk" id="shabclk"></div>
    <p class="par">${esc(D.parasha)}</p>
    <p class="sub">${esc(hebDate(D.f))}</p>
-   <h3>כניסה ויציאה</h3>
-   <div class="grid">${row("הדלקת נרות",D.candles)}${row("שקיעה ביום שישי",zf.sunset)}${row("צאת השבת",D.havdalah)}${row("רבנו תם (72 דקות)",zs.tzeit72min)}</div>
-   <h3>זמני היום, שבת</h3>
-   <div class="grid">${row("עלות השחר",zs.alotHaShachar)}${row("הנץ החמה",zs.sunrise)}${row("סוף ק״ש מג״א",zs.sofZmanShmaMGA)}${row("סוף ק״ש גר״א",zs.sofZmanShma)}${row("סוף תפילה מג״א",zs.sofZmanTfillaMGA)}${row("סוף תפילה גר״א",zs.sofZmanTfilla)}${row("חצות",zs.chatzot)}${row("מנחה גדולה",zs.minchaGedola)}${row("פלג המנחה",zs.plagHaMincha)}${row("שקיעה",zs.sunset)}</div>
+   <div class="cards"><div class="card"><h3>כניסה ויציאה</h3>
+   <div class="grid">${row("הדלקת נרות",D.candles)}${row("שקיעה ביום שישי",zf.sunset)}${row("צאת השבת",D.havdalah)}${row("רבנו תם (72 דקות)",zs.tzeit72min)}</div></div>
+   <div class="card"><h3>זמני היום, שבת</h3>
+   <div class="grid">${row("עלות השחר",zs.alotHaShachar)}${row("הנץ החמה",zs.sunrise)}${row("סוף ק״ש מג״א",zs.sofZmanShmaMGA)}${row("סוף ק״ש גר״א",zs.sofZmanShma)}${row("סוף תפילה מג״א",zs.sofZmanTfillaMGA)}${row("סוף תפילה גר״א",zs.sofZmanTfilla)}${row("חצות",zs.chatzot)}${row("מנחה גדולה",zs.minchaGedola)}${row("פלג המנחה",zs.plagHaMincha)}${row("שקיעה",zs.sunset)}</div></div></div>
    <p class="city">הזמנים מחושבים ל<b>${esc(C.he)}</b> · הדלקת נרות ${esc(C.bNote)} · צאת השבת כשנראים שלושה כוכבים קטנים · מקור: Hebcal.com</p>`;
   document.getElementById("shabx").onclick=()=>{LS("shabbat_done_"+D.f,1);location.reload()};
   const hav=T(D.havdalah);
-  const tick=()=>{const n=new Date();document.getElementById("shabclk").textContent=hm(n);
+  let prev="";const tick=()=>{const n=new Date(),t=hm(n),el=document.getElementById("shabclk");
+   if(t!==prev){el.innerHTML=[...t].map((ch,i)=>`<span class="${ch===":"?"col":""}${prev&&prev[i]!==ch?" in":""}">${ch}</span>`).join("");prev=t}
    const o=n>=hav;document.getElementById("shabout").classList.toggle("on",o);
    if(o){document.getElementById("shabst").textContent="שבוע טוב";document.getElementById("shabouttx").textContent="יצאה שבת ב־"+hm(hav)+". לחץ על ה־X כדי לעבור לאתר של מוצאי שבת."}
    clearTimeout(clockT);clockT=setTimeout(tick,(60-n.getSeconds())*1000+300)};
@@ -365,8 +398,8 @@ body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;background:#000
  /* ----- Friday line on the normal site ----- */
  const bar=document.getElementById("shabbar");
  function chooser(sel){return Object.entries(CITIES).map(([k,v])=>`<button type="button" data-city="${k}" aria-pressed="${k===sel}">${esc(v.he)}</button>`).join(" ")}
- function wireBar(){bar.querySelectorAll("[data-city]").forEach(b=>b.onclick=()=>{LS("shabbat_city",b.dataset.city);start()});
-  const g=bar.querySelector("#shabgeo");if(g)g.onclick=checkGeo}
+ function wireBar(){const f=friday(new Date());bar.querySelectorAll("[data-city]").forEach(b=>b.onclick=()=>{LS("shabbat_city",b.dataset.city);if(f)LS("shabbat_manual_"+f,1);start()});
+  const g=bar.querySelector("#shabgeo");if(g)g.onclick=()=>{if(f){try{localStorage.removeItem("shabbat_manual_"+f);localStorage.removeItem("shabbat_auto_"+f)}catch(e){}}start()}}
  function checkGeo(){const out=bar.querySelector("#shabgeotx");if(!navigator.geolocation){out.textContent="המכשיר לא נותן לבדוק מיקום.";return}
   out.textContent="בודק מיקום…";
   navigator.geolocation.getCurrentPosition(p=>{const {latitude:a,longitude:o}=p.coords;
@@ -377,23 +410,25 @@ body.shab #shab{display:flex;position:fixed;inset:0;z-index:9999;background:#000
    out.innerHTML=`<span class="warn">המכשיר ליד ${esc(CITIES[nk].he)} (${Math.round(nd)} ק״מ), אבל בחרת ${esc(cur?CITIES[cur].he:"עיר אחרת")}.</span> <button type="button" data-city="${nk}">לעבור ל${esc(CITIES[nk].he)}</button>`;wireBar()},
    ()=>{out.textContent="לא קיבלתי הרשאה למיקום. אפשר לבחור עיר ידנית."},{timeout:15000,maximumAge:600000})}
  function showBar(D,f){
-  const c=cityId(),C=c&&CITIES[c];bar.classList.add("on");
-  if(!D){bar.innerHTML=`<div class="row"><span><b>זמני שבת:</b> באיזו עיר אתה בשבת הזאת?</span> ${chooser(c)}</div>`;wireBar();return}
+  const c=cityId(),C=c&&cityObj(c);bar.classList.add("on");const A=LS("shabbat_auto_"+f)||{},man=LS("shabbat_manual_"+f);
+  const how=man?"בחרת את העיר בעצמך":A.city&&A.city===c?(c.startsWith("here:")?`<span class="warn">המיקום של הטלפון לא ליד בית מאיר, בני ברק או ירושלים (הכי קרוב: ${esc(CITIES[A.near].he)}, ${A.km} ק״מ). הזמנים מחושבים למיקום המדויק של הטלפון.</span>`:`נקבע לבד לפי המיקום של הטלפון (${A.km} ק״מ ממנה)`):A.err==="denied"?`<span class="warn">הטלפון לא נתן לבדוק מיקום, אז העיר לא נבדקה השבוע.</span>`:A.err?`<span class="warn">לא הצלחתי לבדוק מיקום, אז העיר לא נבדקה השבוע.</span>`:"";
+  if(!D){bar.innerHTML=`<div class="row"><span><b>זמני שבת:</b> ${how||"לא הצלחתי לדעת איפה אתה."} באיזו עיר אתה בשבת הזאת?</span> ${chooser(c)}</div>`;wireBar();return}
   const motzei=new Date()>=T(D.havdalah);
   if(motzei){bar.innerHTML=`<div class="row"><span><b>שבוע טוב.</b> יצאה שבת ב־${hm(T(D.havdalah))} (${esc(C.he)}). למטה המהדורה האחרונה שהתפרסמה.</span></div>`;return}
-  bar.innerHTML=`<div class="row"><span><b>${esc(D.parasha)}</b> · ${esc(C.he)}: הדלקת נרות <b>${hm(T(D.candles))}</b> · צאת השבת <b>${hm(T(D.havdalah))}</b></span>
-   <span>${chooser(c)}</span> <button type="button" id="shabgeo">לבדוק לפי המיקום שלי</button></div>
+  bar.innerHTML=`<div class="row"><span><b>${esc(D.parasha)}</b> · <b>${esc(C.he)}</b>: הדלקת נרות <b>${hm(T(D.candles))}</b> · צאת השבת <b>${hm(T(D.havdalah))}</b></span></div>
+   <div class="row"><small>${how}</small> <span>לשנות: ${chooser(c)}</span> <button type="button" id="shabgeo">לפי המיקום</button></div>
    <div><small>מקור: Hebcal.com · הדלקת נרות ${esc(C.bNote)} · מהדלקת הנרות האתר עובר לבד למסך שבת.</small> <small id="shabgeotx"></small></div>`;wireBar()}
  let watchT=null;
  async function start(){
   clearTimeout(watchT);const now=new Date(),f=friday(now);
   if(!f){bar.classList.remove("on");return}
+  await autoCity(f);
   const c=cityId();if(!c){showBar(null,f);return}
   let D=null;try{D=await data(f,c)}catch(e){bar.classList.add("on");bar.innerHTML=`<div class="row"><span class="warn">לא הצלחתי להביא את זמני השבת מ־Hebcal כרגע. מסך השבת לא יופעל לבד בלי הזמנים.</span> ${chooser(c)}</div>`;wireBar();watchT=setTimeout(start,120000);return}
   const cand=T(D.candles),hav=T(D.havdalah),done=LS("shabbat_done_"+f);
   if(!done&&now>=cand&&now<new Date(hav.getTime()+10*3600e3)){enter(D);return}
   showBar(D,f);
-  if(now<cand){const ms=cand-now;watchT=setTimeout(()=>location.reload(),Math.min(ms+500,2147483000))}
+  if(now<cand){const ms=cand-now,pre=ms-60*60e3;watchT=pre>60e3?setTimeout(()=>{try{localStorage.removeItem("shabbat_auto_"+f)}catch(e){}start()},pre):setTimeout(()=>location.reload(),Math.min(ms+500,2147483000))}
  }
  // decide synchronously from storage when possible, so on Shabbat nothing else loads
  (function(){const now=new Date(),f=friday(now),c=cityId();if(!f||!c)return;const D=LS(key(f,c));if(!D)return;
@@ -797,5 +832,6 @@ if(!window.SHAB_ON)loadEdition().then(j=>{D=j;applyTheme(D.theme);render();if(lo
  new MutationObserver(st).observe(document.querySelector("main")||document.body,{childList:true,subtree:false});st();
 })();
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
